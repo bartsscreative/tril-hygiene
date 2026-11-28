@@ -1,0 +1,38 @@
+.demo-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(20rem, 85vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+  padding: 1.5rem 0;
+  border-left-width: 1px;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.18);
+}
+
+.demo-menu::backdrop { background: rgb(0 0 0 / 0.8); }
+body:has(.demo-menu[open]) { overflow: hidden; }
+.demo-menu-close { position: absolute; top: 0.75rem; right: 1rem; font-size: 1.5rem; line-height: 1; }
+
+.demo-status {
+  position: fixed;
+  z-index: 81;
+  left: 50%;
+  bottom: 1.25rem;
+  translate: -50%;
+  width: max-content;
+  max-width: 85vw;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-elevated);
+  font-size: 0.875rem;
+}
+
+.demo-status[hidden], [data-demo-category][hidden] { display: none !important; }
+.demo-filter-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.demo-filter-active:hover { background: var(--primary); color: var(--primary-foreground); }

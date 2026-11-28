@@ -1,0 +1,6 @@
+/.venv/
+/qa/
+/release/
+/scripts/__pycache__/
+*.local
+.env*
