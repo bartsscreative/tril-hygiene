@@ -36,3 +36,8 @@ body:has(.demo-menu[open]) { overflow: hidden; }
 .demo-status[hidden], [data-demo-category][hidden] { display: none !important; }
 .demo-filter-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
 .demo-filter-active:hover { background: var(--primary); color: var(--primary-foreground); }
+
+footer a[data-demo-disabled] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

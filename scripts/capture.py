@@ -112,7 +112,7 @@ def demo_document(route, original):
 
     head.insert(2, html.Element('meta', name='robots', content='noindex, nofollow'))
     head.insert(3, html.Element('meta', **{'http-equiv': 'Content-Security-Policy', 'content': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'"}))
-    head.append(html.Element('link', rel='stylesheet', href=f'{base}assets/demo.css'))
+    head.append(html.Element('link', rel='stylesheet', href=f'{base}assets/demo.css?v=1.0'))
     head.append(html.Element('script', src=f'{base}assets/demo.js', defer=''))
     doc.set('data-brand', BRAND['id'])
     doc.set('class', BRAND['themeClass'])
