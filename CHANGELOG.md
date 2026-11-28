@@ -5,6 +5,7 @@
 - Bartss, V1.2 arayüzünü ve mevcut Outfit/Figtree yazı tiplerini müşteri demosu için onayladı.
 - Yerel fontlar, OFL lisansları ve Noto Sans Arabic desteği onaylanan V1.2 çıktısıyla aynı.
 - V1.2 yedeği `v1.2` etiketiyle işaretlendi. GitHub Pages akışı yalnızca `site/` dizinini yayınlar.
+- 28 canlı rota, 12 ürün detayı ve 65 yayın varlığı doğrulandı. [Canlı demo](https://bartsscreative.github.io/tril-hygiene/) · [V1.2.1 etiketi](https://github.com/bartsscreative/tril-hygiene/tree/v1.2.1)
 
 ## V1.2 · Yerel tasarım önizlemesi
 
