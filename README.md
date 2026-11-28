@@ -1,17 +1,17 @@
-# Tril Hygiene V1.0
+# Tril Hygiene V1.1
 
-Acar Hijyen'in müşteri onaylı statik katalog demosu. Ürün ve ambalaj görselleri kaynaktan alınmıştır. Katalog, kategori ve ürün sayfaları GitHub Pages proje yolunda doğrudan açılır.
+TİRİL ve Permissive için ayrı marka sayfaları bulunan statik katalog önizlemesi. V1.1 çalışması `develop/v1.1` dalındadır. [Proje bilgileri](PROJECT.md)
 
 ## Yerel önizleme
 
 ```sh
-python -m http.server 4173 --bind 127.0.0.1 --directory site
+python scripts/preview.py
 ```
 
-[Yerel demo](http://127.0.0.1:4173/) · [GitHub Pages](https://bartsscreative.github.io/tril-hygiene/)
+[V1.1 yerel demo](http://127.0.0.1:4174/tril-hygiene/) · [V1.0 canlı demo](https://bartsscreative.github.io/tril-hygiene/)
 
-V1.0, sitedeki Acar Hijyen ve Permissive kimliğini korur. Genel marka adı ve tema kapsamı `scripts/brand.json` üzerinden yönetilir. Logo ve renk güncellemeleri için `site/assets` içindeki logo ve tema stilleri kullanılabilir. `site/` kendi başına yayına hazırdır.
+`site/` statik önizleme çıktısıdır. V1.0 kaynak rotalarından yeniden üretmek için Python 3 ve `lxml` ile `python scripts/build_v11.py` çalıştırılır. Git deposu dışında `--baseline /path/to/v1.0/site` kullanılır.
 
-Telefon, WhatsApp, e-posta ve yönetici girişi öğeleri demo uyarısını gösterir. Sayfalarda `noindex, nofollow` ve form ile ağ gönderimini engelleyen bir içerik güvenliği ilkesi bulunur.
+Yerel alt dizin ve dosya kontrolü `python scripts/verify.py http://127.0.0.1:4174/tril-hygiene/` ile çalıştırılır. Yayın için Bartss tasarım onayı gerekir.
 
-Onaylı kaynaktan yeniden alım için Python 3, `lxml` ve Windows `curl.exe` ile `python scripts/capture.py` çalıştırılır. Herkese açık yayından önce üretilen farklar ve varlıklar incelenir.
+V1.0 arşivleme betiği `scripts/capture.py` orijinal kaynak yakalama işlemini tanımlar. Yeniden arşivleme işlemi V1.0 için ayrı bir çalışma kopyasında yapılır.

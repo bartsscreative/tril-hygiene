@@ -1,0 +1,251 @@
+[
+  {
+    "route": "urunler/permissive-gul-kokulu-islak-mendil-90/",
+    "brand": "permissive",
+    "category": "islak-mendil-90",
+    "count": 90,
+    "name": "Permissive Gül Kokulu 90’lı Islak Mendil",
+    "sku": "PRM-IM-90-GUL",
+    "variant": "Gül",
+    "description": "Permissive gül kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "90 adet",
+      "Koku": "Gül",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "rose-90.jpg",
+      "rose-90-open-updated.jpg"
+    ],
+    "catalog": "e-katalog/#islak-mendil-90"
+  },
+  {
+    "route": "urunler/permissive-cok-amacli-yuzey-temizlik-havlusu-100/",
+    "brand": "permissive",
+    "category": "yuzey-temizlik-havlusu",
+    "count": 100,
+    "name": "Permissive Lavanta Kokulu Yüzey Temizlik Havlusu 100’lü",
+    "sku": null,
+    "variant": "Lavanta",
+    "description": "Ev, ofis ve profesyonel kullanım için geliştirilen lavanta kokulu yüzey temizlik havlusu; pratik kapaklı ambalajı, ekstra büyük ve kalın yapraklarıyla günlük yüzey temizliğini kolaylaştırır.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "100 adet",
+      "Kullanım": "Çok amaçlı yüzey temizliği",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "lavender-surface-100.jpg",
+      "lavender-surface-100-open.jpg"
+    ],
+    "catalog": "e-katalog/#yuzey-temizlik-havlusu"
+  },
+  {
+    "route": "urunler/permissive-yuzey-temizlik-havlusu/",
+    "brand": "permissive",
+    "category": "yuzey-temizlik-havlusu",
+    "count": 100,
+    "name": "Permissive Limon Kokulu Yüzey Temizlik Havlusu 100’lü",
+    "sku": "PRM-YTH",
+    "variant": "Limon",
+    "description": "Permissive limon kokulu yüzey temizlik havlusu. Kapaklı 100 yapraklık paket, günlük yüzey temizliği için pratik kullanım sunar.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "100 adet",
+      "Koku": "Limon",
+      "Kullanım": "Yüzey temizliği"
+    },
+    "images": [
+      "lemon-surface-100.jpg",
+      "lemon-surface-100-open.jpg"
+    ],
+    "catalog": "e-katalog/#yuzey-temizlik-havlusu"
+  },
+  {
+    "route": "urunler/permissive-gul-kokulu-islak-mendil-120/",
+    "brand": "permissive",
+    "category": "islak-mendil-120",
+    "count": 120,
+    "name": "Permissive Gül Kokulu 120’li Islak Mendil",
+    "sku": null,
+    "variant": "Gül",
+    "description": "Permissive gül kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "120 adet",
+      "Koku": "Gül",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "rose-120.jpg",
+      "rose-120-open.jpg"
+    ],
+    "catalog": "e-katalog/#islak-mendil-120"
+  },
+  {
+    "route": "urunler/permissive-papatya-kokulu-islak-mendil-90/",
+    "brand": "permissive",
+    "category": "islak-mendil-90",
+    "count": 90,
+    "name": "Permissive Papatya Kokulu 90’lı Islak Mendil",
+    "sku": "PRM-IM-90-PAP",
+    "variant": "Papatya",
+    "description": "Permissive papatya kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "90 adet",
+      "Koku": "Papatya",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "chamomile-90.jpg",
+      "chamomile-90-open-updated.jpg"
+    ],
+    "catalog": "e-katalog/#islak-mendil-90"
+  },
+  {
+    "route": "urunler/permissive-papatya-kokulu-islak-mendil-120/",
+    "brand": "permissive",
+    "category": "islak-mendil-120",
+    "count": 120,
+    "name": "Permissive Papatya Kokulu 120’li Islak Mendil",
+    "sku": null,
+    "variant": "Papatya",
+    "description": "Permissive papatya kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "120 adet",
+      "Koku": "Papatya",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "chamomile-120.jpg",
+      "chamomile-120-open.jpg"
+    ],
+    "catalog": "e-katalog/#islak-mendil-120"
+  },
+  {
+    "route": "urunler/permissive-cok-amacli-yuzey-temizlik-havlusu-100lu/",
+    "brand": "permissive",
+    "category": "yuzey-temizlik-havlusu",
+    "count": 100,
+    "name": "Permissive Çok Amaçlı Yüzey Temizlik Havlusu 100’lü",
+    "sku": "PRM-CAY-100",
+    "variant": null,
+    "description": "Permissive çok amaçlı yüzey temizlik havlusu, 100 yapraklı kapaklı ambalajda sunulur.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "100 adet",
+      "Kullanım": "Çok amaçlı yüzey temizliği",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "multipurpose-floral-surface-100.jpg",
+      "multipurpose-floral-surface-100-open.jpg"
+    ],
+    "catalog": "e-katalog/#yuzey-temizlik-havlusu"
+  },
+  {
+    "route": "urunler/permissive-lavanta-kokulu-islak-mendil-90/",
+    "brand": "permissive",
+    "category": "islak-mendil-90",
+    "count": 90,
+    "name": "Permissive Lavanta Kokulu 90’lı Islak Mendil",
+    "sku": "PRM-IM-90-LAV",
+    "variant": "Lavanta",
+    "description": "Permissive lavanta kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "90 adet",
+      "Koku": "Lavanta",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "lavender-90.jpg",
+      "lavender-90-open-updated.jpg"
+    ],
+    "catalog": "e-katalog/#islak-mendil-90"
+  },
+  {
+    "route": "urunler/permissive-islak-mendil-120/",
+    "brand": "permissive",
+    "category": "islak-mendil-120",
+    "count": 120,
+    "name": "Permissive Lavanta Kokulu 120’li Islak Mendil",
+    "sku": "PRM-IM-120",
+    "variant": "Lavanta",
+    "description": "Permissive lavanta kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "specs": {
+      "Marka": "Permissive",
+      "Yaprak": "120 adet",
+      "Koku": "Lavanta",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "lavender-120.jpg",
+      "lavender-120-open.jpg"
+    ],
+    "catalog": "e-katalog/#islak-mendil-120"
+  },
+  {
+    "route": "urunler/tiril-white-flowers-120/",
+    "brand": "tiril",
+    "category": "islak-mendil-120",
+    "count": 120,
+    "name": "TİRİL Beyaz Çiçekler Kokulu Islak Mendil",
+    "sku": null,
+    "variant": "Beyaz Çiçekler",
+    "description": "Beyaz Çiçekler kokulu, kapaklı 120 yaprak ıslak mendil.",
+    "specs": {
+      "Marka": "TİRİL",
+      "Yaprak": "120 adet",
+      "Koku": "Beyaz Çiçekler",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "tiril-white-flowers-120.jpg"
+    ],
+    "catalog": "markalar/tiril/e-katalog/"
+  },
+  {
+    "route": "urunler/tiril-rose-120/",
+    "brand": "tiril",
+    "category": "islak-mendil-120",
+    "count": 120,
+    "name": "TİRİL Gül Kokulu Islak Mendil",
+    "sku": null,
+    "variant": "Gül",
+    "description": "Gül kokulu, kapaklı 120 yaprak ıslak mendil.",
+    "specs": {
+      "Marka": "TİRİL",
+      "Yaprak": "120 adet",
+      "Koku": "Gül",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "tiril-rose-120.jpg"
+    ],
+    "catalog": "markalar/tiril/e-katalog/"
+  },
+  {
+    "route": "urunler/tiril-remmy-120/",
+    "brand": "tiril",
+    "category": "islak-mendil-120",
+    "count": 120,
+    "name": "TİRİL Remmy Parfüm Kokulu Islak Mendil",
+    "sku": null,
+    "variant": "Remmy Parfüm",
+    "description": "Remmy Parfüm kokulu, kapaklı 120 yaprak ıslak mendil.",
+    "specs": {
+      "Marka": "TİRİL",
+      "Yaprak": "120 adet",
+      "Koku": "Remmy Parfüm",
+      "Ambalaj": "Kapaklı paket"
+    },
+    "images": [
+      "tiril-remmy-120.jpg"
+    ],
+    "catalog": "markalar/tiril/e-katalog/"
+  }
+]
