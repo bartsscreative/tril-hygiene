@@ -1,21 +1,18 @@
-# TİRİL Hygiene V1.1
+# TİRİL Hygiene V1.2
 
-V1.1, V1.0 statik katalog altyapısı üzerinde onaylı görsel referansın kurumsal düzenini uygular. İçerik TİRİL ve Permissive marka sayfalarına ayrılır. GitHub Pages yayını Bartss tasarım onayıyla ilerler.
+V1.2, V1.1 ana sayfa kompozisyonunu koruyarak marka, kategori, ürün, katalog, kurumsal ve iletişim sayfalarını ortak tasarım sistemine taşır. GitHub Pages yayını için Bartss tasarım onayı bekleniyor.
 
 | Ortam | Adres veya Git referansı |
 | --- | --- |
-| V1.1 yerel önizleme | [127.0.0.1:4174/tril-hygiene](http://127.0.0.1:4174/tril-hygiene/) |
-| Geliştirme dalı | `develop/v1.1` |
-| V1.0 yedeği | `v1.0` → `74c1d453e68b3e12508708bfcaa75ede1cbc9349` |
+| V1.2 yerel önizleme | [127.0.0.1:4175/tril-hygiene](http://127.0.0.1:4175/tril-hygiene/) |
+| Geliştirme dalı | `develop/v1.2` |
+| V1.1 yedeği | `v1.1` → `2066f04eb5242d6ed3b9e889adc996dbed1fa4dc` |
 | GitHub deposu | [bartsscreative/tril-hygiene](https://github.com/bartsscreative/tril-hygiene) |
-| Mevcut canlı V1.0 | [GitHub Pages](https://bartsscreative.github.io/tril-hygiene/) |
-| Ürün kaynağı | [Acar Hijyen kataloğu](https://www.acarhijyenurunleri.com/urunler) |
-| Nihai alan adı | `trilhygiene.com` |
+| Mevcut canlı sürüm | [V1.0 GitHub Pages](https://bartsscreative.github.io/tril-hygiene/) |
+| Firma bilgileri | [Acar Hijyen Hakkımızda](https://www.acarhijyenurunleri.com/hakkimizda) · [İletişim](https://www.acarhijyenurunleri.com/iletisim) |
 
-`site/` 27 önceden işlenmiş HTML rotası sunar. `scripts/build_v11.py`, V1.0 arşivinden Permissive verisini ve detaylarını alır ve V1.1 ortak arayüzünü oluşturur. `scripts/preview.py` Pages alt dizinini yerelde taklit eder. `scripts/verify.py` rotaları, yerel varlık referanslarını, ürün sahipliğini ve demo güvenliğini denetler.
+`site/` 28 statik HTML rotası sunar. V1.1’deki 27 rota ve 12 ürün detayı korundu. Yeni `/markalar/permissive/e-katalog/` rotası mevcut Permissive web kataloğunu barındırır. Eski katalog bölüm bağlantıları uygun bölüme yönlenir.
 
-Altı dil kodu, arayüz metni anahtarları ve Arapça RTL düzeni hazırdır. Türkçe dışındaki içerikler onaylı çeviri bekler. Yerel dil seçimi `?lang=ar` gibi bir sorgu ile açılabilir. Demo seçimini tarayıcı sekmesinde saklar.
+`scripts/build_v12.py`, V1.0 kaynak arşivinden ve mevcut marka varlıklarından çıktıyı oluşturur. `scripts/preview.py --port 4175` localhost önizlemesini başlatır. `scripts/verify.py` HTTP dosyalarını, bağlantıları, ürün sahipliğini ve demo güvenliğini denetler.
 
-Futura, bağımsız hero dosyası, marka sınıflaması ve politika metinlerine ilişkin teslim açıkları [MISSING_ASSETS.md](MISSING_ASSETS.md) dosyasındadır. Yedi ekran genişliği ve gezinti kontrolleri [QA_REPORT.md](QA_REPORT.md) dosyasındadır.
-
-[Tasarım sistemi](DESIGN_SYSTEM.md) · [Ürün envanteri](PRODUCT_INVENTORY.md) · [Marka eşlemesi](BRAND_MAPPING.md) · [Değişiklik kaydı](CHANGELOG.md)
+[Tasarım sistemi](DESIGN_SYSTEM.md) · [V1.1–V1.2 karşılaştırması](DESIGN_COMPARISON.md) · [Ürün envanteri](PRODUCT_INVENTORY.md) · [Eksik varlıklar](MISSING_ASSETS.md) · [QA raporu](QA_REPORT.md) · [Değişiklik kaydı](CHANGELOG.md)

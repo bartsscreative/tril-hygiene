@@ -61,21 +61,6 @@ document.addEventListener('click', (event) => {
 });
 compact.addEventListener('change', () => setMenu(false));
 
-const filters = document.querySelector('.v11-filters');
-if (filters) {
-  const options = [...filters.querySelectorAll('[data-v11-filter]')];
-  const requested = new URLSearchParams(location.search).get('kategori');
-  const selection = options.some((option) => option.dataset.v11Filter === requested) ? requested : filters.dataset.v11Default;
-  for (const option of options) {
-    if (option.dataset.v11Filter === selection) option.setAttribute('aria-current','true');
-    else option.removeAttribute('aria-current');
-  }
-  for (const product of document.querySelectorAll('[data-v11-category]')) {
-    const category = product.dataset.v11Category;
-    product.hidden = Boolean(selection && category !== selection && !category.startsWith(`${selection}-`));
-  }
-}
-
 const localeSelect = document.querySelector('[data-v11-language]');
 const localeNote = document.querySelector('.v11-language-note');
 const supportedLocales = new Set([...localeSelect.options].map((option) => option.value));
@@ -127,5 +112,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.15 });
-  for (const section of document.querySelectorAll('.v11-home-section')) observer.observe(section);
+  for (const section of document.querySelectorAll('.v11-home-section, .v12-related, .v12-about > section')) observer.observe(section);
 }

@@ -8,6 +8,7 @@
     "sku": "PRM-IM-90-GUL",
     "variant": "Gül",
     "description": "Permissive gül kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "short_description": "Gül kokulu, kapaklı 90 yaprak ıslak mendil.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "90 adet",
@@ -18,7 +19,7 @@
       "rose-90.jpg",
       "rose-90-open-updated.jpg"
     ],
-    "catalog": "e-katalog/#islak-mendil-90"
+    "catalog": "markalar/permissive/e-katalog/#islak-mendil-90"
   },
   {
     "route": "urunler/permissive-cok-amacli-yuzey-temizlik-havlusu-100/",
@@ -29,6 +30,7 @@
     "sku": null,
     "variant": "Lavanta",
     "description": "Ev, ofis ve profesyonel kullanım için geliştirilen lavanta kokulu yüzey temizlik havlusu; pratik kapaklı ambalajı, ekstra büyük ve kalın yapraklarıyla günlük yüzey temizliğini kolaylaştırır.",
+    "short_description": "Lavanta kokulu, ekstra büyük ve kalın 100 yapraklık çok amaçlı yüzey temizlik havlusu.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "100 adet",
@@ -39,7 +41,7 @@
       "lavender-surface-100.jpg",
       "lavender-surface-100-open.jpg"
     ],
-    "catalog": "e-katalog/#yuzey-temizlik-havlusu"
+    "catalog": "markalar/permissive/e-katalog/#yuzey-temizlik-havlusu"
   },
   {
     "route": "urunler/permissive-yuzey-temizlik-havlusu/",
@@ -50,6 +52,7 @@
     "sku": "PRM-YTH",
     "variant": "Limon",
     "description": "Permissive limon kokulu yüzey temizlik havlusu. Kapaklı 100 yapraklık paket, günlük yüzey temizliği için pratik kullanım sunar.",
+    "short_description": "Limon kokulu, kapaklı 100 yaprak yüzey temizlik havlusu.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "100 adet",
@@ -60,7 +63,7 @@
       "lemon-surface-100.jpg",
       "lemon-surface-100-open.jpg"
     ],
-    "catalog": "e-katalog/#yuzey-temizlik-havlusu"
+    "catalog": "markalar/permissive/e-katalog/#yuzey-temizlik-havlusu"
   },
   {
     "route": "urunler/permissive-gul-kokulu-islak-mendil-120/",
@@ -71,6 +74,7 @@
     "sku": null,
     "variant": "Gül",
     "description": "Permissive gül kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "short_description": "Gül kokulu, kapaklı 120 yaprak ıslak mendil.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "120 adet",
@@ -81,7 +85,7 @@
       "rose-120.jpg",
       "rose-120-open.jpg"
     ],
-    "catalog": "e-katalog/#islak-mendil-120"
+    "catalog": "markalar/permissive/e-katalog/#islak-mendil-120"
   },
   {
     "route": "urunler/permissive-papatya-kokulu-islak-mendil-90/",
@@ -92,6 +96,7 @@
     "sku": "PRM-IM-90-PAP",
     "variant": "Papatya",
     "description": "Permissive papatya kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "short_description": "Papatya kokulu, kapaklı 90 yaprak ıslak mendil.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "90 adet",
@@ -102,7 +107,7 @@
       "chamomile-90.jpg",
       "chamomile-90-open-updated.jpg"
     ],
-    "catalog": "e-katalog/#islak-mendil-90"
+    "catalog": "markalar/permissive/e-katalog/#islak-mendil-90"
   },
   {
     "route": "urunler/permissive-papatya-kokulu-islak-mendil-120/",
@@ -113,6 +118,7 @@
     "sku": null,
     "variant": "Papatya",
     "description": "Permissive papatya kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "short_description": "Papatya kokulu, kapaklı 120 yaprak ıslak mendil.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "120 adet",
@@ -123,7 +129,7 @@
       "chamomile-120.jpg",
       "chamomile-120-open.jpg"
     ],
-    "catalog": "e-katalog/#islak-mendil-120"
+    "catalog": "markalar/permissive/e-katalog/#islak-mendil-120"
   },
   {
     "route": "urunler/permissive-cok-amacli-yuzey-temizlik-havlusu-100lu/",
@@ -134,6 +140,7 @@
     "sku": "PRM-CAY-100",
     "variant": null,
     "description": "Permissive çok amaçlı yüzey temizlik havlusu, 100 yapraklı kapaklı ambalajda sunulur.",
+    "short_description": "Çok amaçlı yüzey temizliği için kapaklı, 100 yapraklı paket.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "100 adet",
@@ -144,7 +151,7 @@
       "multipurpose-floral-surface-100.jpg",
       "multipurpose-floral-surface-100-open.jpg"
     ],
-    "catalog": "e-katalog/#yuzey-temizlik-havlusu"
+    "catalog": "markalar/permissive/e-katalog/#yuzey-temizlik-havlusu"
   },
   {
     "route": "urunler/permissive-lavanta-kokulu-islak-mendil-90/",
@@ -155,6 +162,7 @@
     "sku": "PRM-IM-90-LAV",
     "variant": "Lavanta",
     "description": "Permissive lavanta kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "short_description": "Lavanta kokulu, kapaklı 90 yaprak ıslak mendil.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "90 adet",
@@ -165,7 +173,7 @@
       "lavender-90.jpg",
       "lavender-90-open-updated.jpg"
     ],
-    "catalog": "e-katalog/#islak-mendil-90"
+    "catalog": "markalar/permissive/e-katalog/#islak-mendil-90"
   },
   {
     "route": "urunler/permissive-islak-mendil-120/",
@@ -176,6 +184,7 @@
     "sku": "PRM-IM-120",
     "variant": "Lavanta",
     "description": "Permissive lavanta kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kullanım için pratik bir seçenek.",
+    "short_description": "Lavanta kokulu, kapaklı 120 yaprak ıslak mendil.",
     "specs": {
       "Marka": "Permissive",
       "Yaprak": "120 adet",
@@ -186,7 +195,7 @@
       "lavender-120.jpg",
       "lavender-120-open.jpg"
     ],
-    "catalog": "e-katalog/#islak-mendil-120"
+    "catalog": "markalar/permissive/e-katalog/#islak-mendil-120"
   },
   {
     "route": "urunler/tiril-white-flowers-120/",
@@ -197,6 +206,7 @@
     "sku": null,
     "variant": "Beyaz Çiçekler",
     "description": "Beyaz Çiçekler kokulu, kapaklı 120 yaprak ıslak mendil.",
+    "short_description": "Beyaz Çiçekler kokulu 120 yaprak ıslak mendil.",
     "specs": {
       "Marka": "TİRİL",
       "Yaprak": "120 adet",
@@ -217,6 +227,7 @@
     "sku": null,
     "variant": "Gül",
     "description": "Gül kokulu, kapaklı 120 yaprak ıslak mendil.",
+    "short_description": "Gül kokulu 120 yaprak ıslak mendil.",
     "specs": {
       "Marka": "TİRİL",
       "Yaprak": "120 adet",
@@ -237,6 +248,7 @@
     "sku": null,
     "variant": "Remmy Parfüm",
     "description": "Remmy Parfüm kokulu, kapaklı 120 yaprak ıslak mendil.",
+    "short_description": "Remmy Parfüm kokulu 120 yaprak ıslak mendil.",
     "specs": {
       "Marka": "TİRİL",
       "Yaprak": "120 adet",

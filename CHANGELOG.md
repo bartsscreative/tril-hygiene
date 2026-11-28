@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## V1.2 · Yerel tasarım önizlemesi
+
+- Orijinal TİRİL JPG, görünürlük geçişleri, dinamik telif yılı ve Bartss imzası eklendi. Ana sayfa görsel iyileştirmeleri onaylanan kompozisyon içinde uygulandı.
+- Marka sayfaları görselli hero ve dikey kataloğa, ürün detayları küçük resim galerisi ve ilgili ürünlere geçti.
+- Marka ve kategori filtreleri birlikte çalışır. Katalog ana sayfası iki markayı gösterir ve Permissive kataloğu ayrı rotada açılır.
+- Kurumsal Hakkımızda ve veri girişi kapalı İletişim sayfaları eklendi. V1.1 `v1.1` etiketiyle yedeklendi.
+
 ## V1.1 · Yerel tasarım önizlemesi
 
 - Kurumsal tek parça hero, dört avantaj sütunu, iki kategori kartı ve üç ürünlü öne çıkanlar alanı eklendi.

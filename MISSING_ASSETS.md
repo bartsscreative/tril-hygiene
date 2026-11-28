@@ -9,6 +9,10 @@
 | TİRİL 120’li üç ürünün SKU ve teknik föyleri | Eklerde doğrulanamadı | Paket üzerindeki marka, koku, kapak ve adet kullanıldı. |
 | EN, AR, DE, RU, ES nihai çevirileri | Onaylı metin bekleniyor | Türkçe içerik ve yerel dil düzeni önizlemesi |
 | Nihai gizlilik ve çerez politikaları | Müşteri metni bekleniyor | Statik demoya özel kısa açıklamalar |
-| Bartss tasarım onayı | Bekleniyor | V1.1 localhost üzerinde incelenebilir. |
+| Onaylı TİRİL katalog PDF’si ve özgün kapak | Bulunamadı | E-katalog kartı mevcut ürün görselini, alt sayfa gerçek ürün listesini gösterir. PDF indirme bağlantısı yoktur. |
+| Permissive indirilebilir PDF ve bağımsız kapak | Kaynakta ayrı PDF veya kapak bulunamadı | Mevcut web kataloğu, görsel olarak koleksiyon fotoğrafı ve tarayıcı yazdırma/PDF seçeneği kullanılır. |
+| Onaylı firma konum bağlantısı | Güncel kaynak iletişim sayfasında bulunamadı | Kaynakta doğrulanan adres metin olarak görünür. |
+| Kurumsal değer metni | Müşteri onayı bekleniyor | Hakkımızda sayfasında taslak olarak etiketlendi. |
+| Bartss tasarım onayı | Bekleniyor | V1.2 localhost üzerinde incelenebilir. |
 
 TİRİL ve Permissive logo dosyaları bulundu. Eklerdeki üç TİRİL ambalaj dosyası önizleme için arşivlendi. Kurumsal iletişim bilgileri güncel Acar Hijyen kaynağındaki karşılığıyla kullanıldı.

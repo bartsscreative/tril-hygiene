@@ -1,35 +1,27 @@
-# TİRİL Hygiene V1.1 — QA Raporu
+# TİRİL Hygiene V1.2 — QA Raporu
 
-**Yerel teknik doğrulama PASS · Nihai tasarım ve yayın onayı bekliyor · 28 Kasım 2026**
+**Yerel kabul testleri PASS · Bartss tasarım ve yayın onayı bekleniyor · 28 Kasım 2026**
 
-[Yerel önizleme](http://127.0.0.1:4174/tril-hygiene/) · [Mevcut V1.0 canlı demo](https://bartsscreative.github.io/tril-hygiene/)
+[Localhost](http://127.0.0.1:4175/tril-hygiene/) · [28 rotanın ekran görüntüleri](qa/v1.2/INDEX.md) · [196 genişlik ölçümü](qa/v1.2/responsive.json)
 
 | Kontrol | Sonuç | Kanıt |
 | --- | --- | --- |
-| Tasarım referansına tam sadakat | FAIL | HTML/CSS düzeni referansı izliyor. Bağımsız hero dosyası, aynı öne çıkan ürünler ve Futura eksik. Fotoğraf alanları metinsiz referans parçalarıyla, öne çıkanlar onay için verilen üç TİRİL ambalajıyla gösterildi. %30 başlık farkı ilk tasarım ölçüsü olmadan doğrulanamadı. |
-| Futura font | FAIL | Lisanslı dosyalar bulunamadı. Outfit/Figtree, Kiril için Arial ve Arapça için Noto Sans Arabic kullanıldı. |
-| Orijinal logo | PASS | Yerel TİRİL dosyası ve V1.0 Permissive logosu kullanıldı. Özgün dosyaların SHA-256 karşılaştırması geçti. |
-| Markalarımız açılır menüsü | PASS | Tarayıcıda tıklama, ArrowDown, Escape ve odak sırası doğrulandı. Masaüstü hover davranışı işleyici testiyle denetlendi. |
-| TİRİL marka sayfası | PASS | Üç TİRİL ürünü, özgün logo, marka tanıtımı, 120’li filtre, teklif ve bağımsız e-katalog. |
-| Permissive marka sayfası | PASS | Dokuz Permissive ürünü, özgün logo, marka tanıtımı, kategori filtreleri, teklif ve e-katalog. |
-| Marka bazlı ürün ayrımı | PASS | 3 TİRİL ve 9 Permissive rotası. Markaların kart listeleri ve detay başlıkları çapraz doğrulandı. |
-| Orijinal ürün görselleri | PASS | V1.0 arşivinden 45 kaynak varlığı ve TİRİL eklerinin üç fotoğrafı SHA-256 ile doğrulandı. |
-| Ürün detayları | PASS | 12 çalışır detay rotası. Dokuz Permissive kaydının güncel kaynak adı, SKU, açıklama, teknik bilgi ve görsel referansları eşleşti. |
-| Mobil navigasyon | PASS | Menü ve marka alt menüsü dokunma/tıklama ile açıldı. Escape iki düzeyde kapattı. Alt menü marka rotasına götürdü. |
-| Responsive uyumluluk | PASS | 1920, 1440, 1366, 1024, 768, 390 ve 360 px. Ana sayfa ve sekiz temsilî alt sayfada 63 genişlik/rota kontrolünde yatay taşma görülmedi. |
-| Çok dilli altyapı | PASS | TR, EN, AR, DE, RU, ES seçenekleri ve metin anahtarları denetlendi. Türkçe dışındaki onaylı içerik bekleniyor. |
-| Arapça RTL | PASS | AR önizlemesi kök yönünü RTL yapıyor. Ürün detayında RTL ızgara ve Arapça font zinciri doğrulandı. Arapça ve Kiril örnek karakterlerinin glifleri kontrol edildi. |
-| Bozuk bağlantılar | PASS | 27 sayfa, 668 sayfa bağlantısı/varlık referansı ve 62 HTTP varlığı Pages alt diziniyle yerelde doğrulandı. |
-| Konsol hataları | PASS | İncelenen Chromium akışlarında konsol hata ve uyarısı görülmedi. |
-| Demo güvenliği | PASS | Teklif tıklaması demo uyarısını gösterdi. 27 sayfada `noindex, nofollow`, yerel betikler, kapalı ağ ve form gönderimi doğrulandı. |
-| V1.0 yedek ve yayın | PASS | `v1.0` ve `main` aynı son V1.0 değişikliğine işaret ediyor. GitHub Pages hâlen V1.0 sunuyor. |
-| V1.1 Pages yayını | FAIL | Bartss tasarım onayı bekleniyor. V1.1 yerel geliştirme dalında hazır. |
+| Ana sayfa kompozisyonu | PASS | V1.1 bölüm sırası ve başlık ölçüleri korundu. Hero ağırlığı 600, öne çıkan görsel ölçeği yaklaşık yüzde 15 daha büyük. Görsel geçişleri yumuşatıldı. |
+| Marka hero ve ürün kartları | PASS | TİRİL masaüstü hero yüksekliği 370 px. İki marka özgün logolarını kullanıyor. Masaüstünde üç, tablette iki ve mobilde bir sütun. Ürün görselleri `contain` ile gösteriliyor. |
+| Özgün logo ve Bartss imzası | PASS | `Tiril Logo.jpg` ile yerel varlığın SHA-256 değeri eşleşti. Header ve footer aynı dosyayı kullanıyor. Dinamik yıl ve Bartss bağlantısı doğrulandı. Bartss hedefi HTTP 200 döndü. |
+| Ürün detayları ve galeri | PASS | On iki rota ve aynı markaya ait ilgili ürünler. Tarayıcıda küçük resim, büyütme, ok tuşuyla geçiş, Escape ve odak dönüşü doğrulandı. |
+| Kategoriler ve birleşik filtreler | PASS | Ana ve alt kategori rotaları korundu. Islak Mendil filtresinde TİRİL 3, TİRİL + 90’lı 0, Permissive + 90’lı 3 ve Permissive + 120’li 3 sonuç verdi. |
+| E-katalog ayrımı ve yazdırma | PASS | İki marka kartı ve ayrı alt rotaları. Eski `#islak-mendil-90` bağlantısı yeni Permissive alt rotasına ulaştı. İki yazdırma kontrolü `window.print()` çağrısıyla test edildi. |
+| Kurumsal içerik | PASS | Firma bilgileri kaynakla karşılaştırıldı. Yeni kurumsal değerler müşteri onayı bekleyen taslak olarak işaretlendi. |
+| İletişim ve demo formu | PASS | İki sütun ve yedi kapalı giriş alanı. Gönderim düğmesi demo uyarısını gösterdi. Alan adları ve gönderim hedefi boş. `form-action 'none'` ve `connect-src 'none'` etkin. |
+| Mobil menü ve dil seçimi | PASS | TİRİL, Permissive sırası, alt menü ve iki seviyede Escape doğrulandı. Altı dil seçeneği ve Arapça RTL çalışıyor. |
+| Responsive | PASS | 28 rotanın her biri 1920, 1440, 1366, 1024, 768, 390 ve 360 px genişlikte ölçüldü. 196 ölçümde yatay taşma görülmedi ve site footer’ı ekranın altına ulaştı. |
+| Bağlantılar ve konsol | PASS | 864 belge içi varlık ve bağlantı referansı doğrulandı. 28 sayfa ve 65 HTTP varlığı yerel dosyalarla eşleşti. İncelenen Chromium akışlarında hata veya uyarı görülmedi. |
+| Ekran görüntüleri | PASS | 28 rota için masaüstü ve mobil olmak üzere 56 JPEG. Görünür görseller yüklendikten sonra alındı. Görünüm alanları 1440 × 900 ve 390 × 844. |
+| Demo güvenliği | PASS | 28 rotada `noindex, nofollow`, yerel betikler, devre dışı gönderim ve kısıtlı ağ ilkesi doğrulandı. 45 önceki kaynak varlığı özgün hash değerleriyle eşleşti. |
+| Lisanslı Futura | FAIL | Onaylı web fontu bekleniyor. V1.1 geçici fontları kullanılıyor. |
+| Onaylı konum bağlantısı ve indirilebilir PDF’ler | FAIL | Onaylı konum URL’si veya indirilebilir katalog PDF’si bulunmadı. Ayrıntılar [MISSING_ASSETS.md](MISSING_ASSETS.md) dosyasındadır. |
+| Git yedek ve canlı sürüm | PASS | `v1.1` etiketi `2066f04` değişikliğini işaret ediyor. GitHub Pages salt okunur kontrolde V1.0 sunuyor. |
+| V1.2 yayın onayı | FAIL | Bartss tasarım onayı bekleniyor. İnceleme localhost üzerinde. |
 
-## Filtre ve ekran kanıtı
-
-Islak Mendil üst kategorisi dokuz kayıt gösterir. 90’lı filtre üç, 120’li filtre altı kayıt verir. 120’lide her marka üç ürünle temsil edilir. Masaüstü ve mobil ana sayfa ile iki marka ekranı kaydedildi. Mobil ve marka görüntüleri görünüm alanı çekimidir.
-
-- [Masaüstü](qa/v1.1/desktop.jpg)
-- [Mobil](qa/v1.1/mobile.jpg)
-- [TİRİL](qa/v1.1/brand-tiril.jpg)
-- [Permissive](qa/v1.1/brand-permissive.jpg)
+Yazdırma denetimi tarayıcı işlevinin çağrısını doğruladı. İşletim sistemi yazdırma penceresinden dosya üretilmedi. Ekran görüntüleri tarayıcının görünüm alanını gösterir.

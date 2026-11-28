@@ -24,17 +24,25 @@ def check_document(file):
     assert doc.xpath('//meta[@name="robots"]/@content') == ['noindex, nofollow'], file
     policy = doc.xpath('//meta[@http-equiv="Content-Security-Policy"]/@content')[0]
     assert "connect-src 'none'" in policy and "form-action 'none'" in policy, file
-    assert not doc.xpath('//iframe | //object | //embed | //form[@action] | //*[@formaction]'), file
+    assert not doc.xpath('//iframe | //object | //embed | //form[@action or @method or @target] | //*[@formaction]'), file
+    for form in doc.xpath('//form'):
+        assert 'data-demo-form' in form.attrib, file
+        assert not form.xpath('.//*[self::input or self::select or self::textarea][not(ancestor::fieldset[@disabled]) or @name]'), file
+        assert not form.xpath('.//button[not(@type="button")]'), file
     scripts = doc.xpath('//script/@src')
-    assert len(scripts) == len(doc.xpath('//script')) == 2, file
-    assert all(Path(urlsplit(src).path).name in {'demo.js', 'v11.js'} for src in scripts), file
+    assert len(scripts) == len(doc.xpath('//script')) == 3, file
+    assert {Path(urlsplit(src).path).name for src in scripts} == {'demo.js', 'v11.js', 'v12.js'}, file
     assert not doc.xpath('//a[@data-demo-disabled][@href]'), file
     assert len(doc.xpath('//header//nav/a')) == 5, file
     assert len(doc.xpath('//header//*[@id="brand-links"]/a')) == 2, file
+    assert doc.xpath('//header//img[contains(@src,"tiril-logo-original.jpg")]') and doc.xpath('//footer//img[contains(@src,"tiril-logo-original.jpg")]'), file
+    assert len(doc.xpath('//footer//a[@href="https://www.bartss.com/"]')) == 1, file
     assert not doc.xpath('//@*[starts-with(name(),"on")]'), file
     links = set(doc.xpath('//@href | //@src'))
     links.update(re.findall(r'url\([\"\']?([^\)\"\']+)', ' '.join(doc.xpath('//@style'))))
     for link in links:
+        if link == 'https://www.bartss.com/':
+            continue
         if link.startswith('#'):
             assert doc.xpath('//*[@id=$id]', id=link[1:]), (file, link)
             continue
@@ -43,6 +51,10 @@ def check_document(file):
         target = (file.parent / parsed.path).resolve()
         assert target.is_relative_to(SITE.resolve()), (file, link)
         assert target.is_file() or (target / 'index.html').is_file(), (file, link)
+        if parsed.fragment:
+            target = target / 'index.html' if target.is_dir() else target
+            linked_doc = html.document_fromstring(target.read_text(encoding='utf-8'))
+            assert linked_doc.xpath('//*[@id=$id]', id=parsed.fragment), (file, link)
     return len(links)
 
 
@@ -60,6 +72,8 @@ def check_products():
         page = SITE / product['route'] / 'index.html'
         doc = html.document_fromstring(page.read_text(encoding='utf-8'))
         assert doc.xpath('//main//h1')[0].text_content() == product['name'], page
+        assert doc.xpath('//main//*[@data-v12-gallery]'), page
+        assert all(brand == product['brand'] for brand in doc.xpath('//main//article/@data-v11-brand')), page
         for image in product['images']:
             assert image in [Path(src).name for src in doc.xpath('//main//img/@src')], (page, image)
     print('PASS: 12 product details and strict brand separation (TİRİL 3, Permissive 9)')
@@ -80,7 +94,7 @@ def main():
     base = parser.parse_args().base.rstrip('/') + '/'
     pages = sorted(SITE.rglob('index.html'))
     assets = sorted((SITE / 'assets').iterdir())
-    assert len(pages) == 27 and assets, (len(pages), len(assets))
+    assert len(pages) == 28 and assets, (len(pages), len(assets))
     link_count = sum(check_document(file) for file in pages)
     print(f'PASS: {len(pages)} documents, {link_count} document links/assets, noindex and demo CSP')
     check_products()

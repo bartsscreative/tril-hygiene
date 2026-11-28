@@ -1,4 +1,4 @@
-# V1.1 Ürün Envanteri
+# V1.2 Ürün Envanteri
 
 Dokuz Permissive kaydı, 28 Kasım 2026 tarihinde güncel Acar Hijyen kataloğu ve detay sayfalarıyla karşılaştırıldı. Üç TİRİL kaydı kullanıcı tarafından eklenen markalı ambalajlara dayanır. [Canlı kaynak katalog](https://www.acarhijyenurunleri.com/urunler)
 
@@ -25,7 +25,7 @@ Permissive gül kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük kulla
 
 - Marka — Permissive · Yaprak — 90 adet · Koku — Gül · Ambalaj — Kapaklı paket
 - Görseller [rose-90.jpg](site/assets/rose-90.jpg) · [rose-90-open-updated.jpg](site/assets/rose-90-open-updated.jpg)
-- [E-Katalog](site/e-katalog/index.html#islak-mendil-90)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#islak-mendil-90)
 
 ### Permissive Lavanta Kokulu Yüzey Temizlik Havlusu 100’lü
 
@@ -33,7 +33,7 @@ Ev, ofis ve profesyonel kullanım için geliştirilen lavanta kokulu yüzey temi
 
 - Marka — Permissive · Yaprak — 100 adet · Kullanım — Çok amaçlı yüzey temizliği · Ambalaj — Kapaklı paket
 - Görseller [lavender-surface-100.jpg](site/assets/lavender-surface-100.jpg) · [lavender-surface-100-open.jpg](site/assets/lavender-surface-100-open.jpg)
-- [E-Katalog](site/e-katalog/index.html#yuzey-temizlik-havlusu)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#yuzey-temizlik-havlusu)
 
 ### Permissive Limon Kokulu Yüzey Temizlik Havlusu 100’lü
 
@@ -41,7 +41,7 @@ Permissive limon kokulu yüzey temizlik havlusu. Kapaklı 100 yapraklık paket, 
 
 - Marka — Permissive · Yaprak — 100 adet · Koku — Limon · Kullanım — Yüzey temizliği
 - Görseller [lemon-surface-100.jpg](site/assets/lemon-surface-100.jpg) · [lemon-surface-100-open.jpg](site/assets/lemon-surface-100-open.jpg)
-- [E-Katalog](site/e-katalog/index.html#yuzey-temizlik-havlusu)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#yuzey-temizlik-havlusu)
 
 ### Permissive Gül Kokulu 120’li Islak Mendil
 
@@ -49,7 +49,7 @@ Permissive gül kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük kulla
 
 - Marka — Permissive · Yaprak — 120 adet · Koku — Gül · Ambalaj — Kapaklı paket
 - Görseller [rose-120.jpg](site/assets/rose-120.jpg) · [rose-120-open.jpg](site/assets/rose-120-open.jpg)
-- [E-Katalog](site/e-katalog/index.html#islak-mendil-120)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#islak-mendil-120)
 
 ### Permissive Papatya Kokulu 90’lı Islak Mendil
 
@@ -57,7 +57,7 @@ Permissive papatya kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük ku
 
 - Marka — Permissive · Yaprak — 90 adet · Koku — Papatya · Ambalaj — Kapaklı paket
 - Görseller [chamomile-90.jpg](site/assets/chamomile-90.jpg) · [chamomile-90-open-updated.jpg](site/assets/chamomile-90-open-updated.jpg)
-- [E-Katalog](site/e-katalog/index.html#islak-mendil-90)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#islak-mendil-90)
 
 ### Permissive Papatya Kokulu 120’li Islak Mendil
 
@@ -65,7 +65,7 @@ Permissive papatya kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük ku
 
 - Marka — Permissive · Yaprak — 120 adet · Koku — Papatya · Ambalaj — Kapaklı paket
 - Görseller [chamomile-120.jpg](site/assets/chamomile-120.jpg) · [chamomile-120-open.jpg](site/assets/chamomile-120-open.jpg)
-- [E-Katalog](site/e-katalog/index.html#islak-mendil-120)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#islak-mendil-120)
 
 ### Permissive Çok Amaçlı Yüzey Temizlik Havlusu 100’lü
 
@@ -73,7 +73,7 @@ Permissive çok amaçlı yüzey temizlik havlusu, 100 yapraklı kapaklı ambalaj
 
 - Marka — Permissive · Yaprak — 100 adet · Kullanım — Çok amaçlı yüzey temizliği · Ambalaj — Kapaklı paket
 - Görseller [multipurpose-floral-surface-100.jpg](site/assets/multipurpose-floral-surface-100.jpg) · [multipurpose-floral-surface-100-open.jpg](site/assets/multipurpose-floral-surface-100-open.jpg)
-- [E-Katalog](site/e-katalog/index.html#yuzey-temizlik-havlusu)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#yuzey-temizlik-havlusu)
 
 ### Permissive Lavanta Kokulu 90’lı Islak Mendil
 
@@ -81,7 +81,7 @@ Permissive lavanta kokulu 90’lı ıslak mendil. Kapaklı paketiyle günlük ku
 
 - Marka — Permissive · Yaprak — 90 adet · Koku — Lavanta · Ambalaj — Kapaklı paket
 - Görseller [lavender-90.jpg](site/assets/lavender-90.jpg) · [lavender-90-open-updated.jpg](site/assets/lavender-90-open-updated.jpg)
-- [E-Katalog](site/e-katalog/index.html#islak-mendil-90)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#islak-mendil-90)
 
 ### Permissive Lavanta Kokulu 120’li Islak Mendil
 
@@ -89,7 +89,7 @@ Permissive lavanta kokulu 120’li ıslak mendil. Kapaklı paketiyle günlük ku
 
 - Marka — Permissive · Yaprak — 120 adet · Koku — Lavanta · Ambalaj — Kapaklı paket
 - Görseller [lavender-120.jpg](site/assets/lavender-120.jpg) · [lavender-120-open.jpg](site/assets/lavender-120-open.jpg)
-- [E-Katalog](site/e-katalog/index.html#islak-mendil-120)
+- [E-Katalog](site/markalar/permissive/e-katalog/index.html#islak-mendil-120)
 
 ### TİRİL Beyaz Çiçekler Kokulu Islak Mendil
 

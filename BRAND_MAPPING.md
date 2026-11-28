@@ -3,7 +3,7 @@
 | Marka | Marka sayfası | Ürün kapsamı | E-katalog |
 | --- | --- | --- | --- |
 | TİRİL | `/markalar/tiril/` | Kullanıcının eklediği markalı 120’li Beyaz Çiçekler, Gül ve Remmy Parfüm | `/markalar/tiril/e-katalog/` |
-| Permissive | `/markalar/permissive/` | Kaynak Acar Hijyen kataloğundaki dokuz ürün | `/e-katalog/` |
+| Permissive | `/markalar/permissive/` | Kaynak Acar Hijyen kataloğundaki dokuz ürün | `/markalar/permissive/e-katalog/` |
 
 Ürün sahipliği ambalaj üzerindeki markaya ve kaynak kaydına dayanır. TİRİL ve Permissive Gül 120’li ürünleri ayrı kayıt, görsel ve detay adresine sahiptir. İki logonun da özgün dosyaları kullanıldı.
 
