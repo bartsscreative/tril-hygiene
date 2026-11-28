@@ -1,5 +1,11 @@
 # Değişiklik Kaydı
 
+## V1.2.1 · GitHub müşteri demosu · 28 Kasım 2026
+
+- Bartss, V1.2 arayüzünü ve mevcut Outfit/Figtree yazı tiplerini müşteri demosu için onayladı.
+- Yerel fontlar, OFL lisansları ve Noto Sans Arabic desteği onaylanan V1.2 çıktısıyla aynı.
+- V1.2 yedeği `v1.2` etiketiyle işaretlendi. GitHub Pages akışı yalnızca `site/` dizinini yayınlar.
+
 ## V1.2 · Yerel tasarım önizlemesi
 
 - Orijinal TİRİL JPG, görünürlük geçişleri, dinamik telif yılı ve Bartss imzası eklendi. Ana sayfa görsel iyileştirmeleri onaylanan kompozisyon içinde uygulandı.
@@ -18,4 +24,4 @@
 ## V1.0 · Canlı yedek
 
 - `v1.0` etiketi, doğrulanan `74c1d45` sürümünü işaretler.
-- Mevcut canlı yayın karşılığı [GitHub Pages](https://bartsscreative.github.io/tril-hygiene/) adresindedir.
+- İlk GitHub Pages müşteri demosu bu sürümle yayımlandı.
