@@ -20,7 +20,8 @@ async function main() {
     page.on('console', entry => { if (entry.type() === 'error') errors.push(`${entry.location().url} ${entry.text()}`); });
     const paths = await routes();
     const results = [];
-    for (const [index, lang] of langs.entries()) {
+    const fullMatrix = !process.argv.includes('--functional-only');
+    for (const [index, lang] of (fullMatrix ? langs : []).entries()) {
       for (const route of paths) {
         await page.goto(`${base}${route}?lang=${lang}`);
         await page.evaluate(() => document.fonts.ready);
@@ -43,7 +44,7 @@ async function main() {
       }
       console.log(`Checked ${lang}: ${paths.length} routes × ${widths.length} widths`);
     }
-    await fs.writeFile(path.join(out, 'browser-matrix.json'), JSON.stringify({ results, errors }, null, 2));
+    if (fullMatrix) await fs.writeFile(path.join(out, 'browser-matrix.json'), JSON.stringify({ results, errors }, null, 2));
 
     const tests = [];
     const verify = async (name, callback) => {
@@ -55,6 +56,7 @@ async function main() {
       await page.goto(`${base}markalar/tiril/?lang=tr`);
       for (const [key, expected] of [['', 5], ['islak-mendil', 3], ['islak-mendil-120', 3], ['yuzey-temizlik-havlusu', 2], ['yuzey-temizlik-havlusu-100', 2]]) {
         await page.locator(`[data-v11-filter="${key}"]`).click();
+        await page.locator(`[aria-current="true"][data-v11-filter="${key}"]`).waitFor();
         assert.equal(await count(), expected);
         assert.ok(await page.locator('.v12-no-results').isHidden());
       }
@@ -117,6 +119,8 @@ async function main() {
     });
     await fs.writeFile(path.join(out, 'functional.json'), JSON.stringify({ tests, errors }, null, 2));
     console.log(tests, errors);
+    if (tests.some(test => !test.pass) || errors.length || results.some(result => result.measurements.some(m => m.overflow))) process.exitCode = 1;
+    if (!fullMatrix) return;
 
     const capture = async (name, route, lang, width) => {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
