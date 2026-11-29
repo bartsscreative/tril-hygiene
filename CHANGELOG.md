@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## V1.4
+
+- 4K’a kadar fluid grid ve masaüstünde büyüyen hero alanı.
+- Dört sahneli, altı dilli, erişilebilir ana sayfa slider’ı ve responsive WebP yükleme.
+- Scroll reveal, sayfa geçişi, buton mikro etkileşimleri ve yukarı dönüş.
+- TİRİL üç ve Permissive dört dinamik filtre. Mevcut 14 ürün ve 30 rota korundu.
+
 ## V1.3
 
 - İki TİRİL 100’lü yüzey havlusu ve mevcut 12 ürünle toplam 14 ürün.

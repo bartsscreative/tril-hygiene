@@ -30,16 +30,16 @@ def check_document(file):
         assert not form.xpath('.//*[self::input or self::select or self::textarea][not(ancestor::fieldset[@disabled]) or @name]'), file
         assert not form.xpath('.//button[not(@type="button")]'), file
     scripts = doc.xpath('//script/@src')
-    assert len(scripts) == len(doc.xpath('//script')) == 5, file
-    assert {Path(urlsplit(src).path).name for src in scripts} == {'demo.js', 'v11.js', 'v12.js', 'locales.js', 'i18n.js'}, file
+    assert len(scripts) == len(doc.xpath('//script')) == 6, file
+    assert {Path(urlsplit(src).path).name for src in scripts} == {'demo.js', 'v11.js', 'v12.js', 'locales.js', 'i18n.js', 'v14.js'}, file
     assert not doc.xpath('//a[@data-demo-disabled][@href]'), file
     assert len(doc.xpath('//header//nav/a')) == 5, file
     assert len(doc.xpath('//header//*[@id="brand-links"]/a')) == 2, file
     assert doc.xpath('//header//img[contains(@src,"tiril-logo-original.jpg")]') and doc.xpath('//footer//img[contains(@src,"tiril-logo-original.jpg")]'), file
     assert len(doc.xpath('//footer//a[@href="https://www.bartss.com/"]')) == 1, file
     assert not doc.xpath('//@*[starts-with(name(),"on")]'), file
-    links = set(doc.xpath('//@href | //@src'))
-    for attribute in doc.xpath('//@srcset | //@imagesrcset'):
+    links = set(doc.xpath('//@href | //@src | //@data-src'))
+    for attribute in doc.xpath('//@srcset | //@imagesrcset | //@data-srcset'):
         links.update(candidate.strip().split()[0] for candidate in attribute.split(','))
     links.update(re.findall(r'url\([\"\']?([^\)\"\']+)', ' '.join(doc.xpath('//@style'))))
     for link in links:

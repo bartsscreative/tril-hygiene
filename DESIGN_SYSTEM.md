@@ -22,3 +22,7 @@ Ana sayfa hero ve kategori görselleri referansın metinsiz bölümlerinden geli
 ## V1.3
 
 V1.2.1 renkleri, başlık ölçeği, Outfit, Figtree ve Noto Sans Arabic korunur. TİRİL marka hero alanının logo tekrarı kaldırıldı. İki marka aynı hero oranını ve buton sistemini kullanır. Arapça metin ve yön oklarına RTL uygulanır. Fotoğraflar ve logolar kaynak yönünü korur.
+
+## V1.4 geniş ekran yerleşimi
+
+Ortak `.v11-wrap` kapsayıcısı 1366–1440 px’de %92, 1920 px’de %90, 2560 px’de yaklaşık %88, 3840 px’de %85 genişliktedir. Bant arka planları ekranın tamamına uzanır. Grid hücreleri `minmax(0, …)`, yatay boşluklar ve hero yüksekliği `clamp()` ile yönetilir. Detay sayfaları iki sütunlu yapıyı korur. Metin ölçüsü, paket görsel oranları, Outfit/Figtree/Noto Sans Arabic, kurumsal renkler ve özgün logolar korunur.

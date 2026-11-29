@@ -9,7 +9,13 @@ if (categoryFilters) {
   const categoryOptions = [...categoryFilters.querySelectorAll('[data-v11-filter]')];
   const brandOptions = [...document.querySelectorAll('[data-v12-brand-filter]')];
   const query = new URLSearchParams(location.search);
-  const requestedCategory = query.get('kategori');
+  let requestedCategory = query.get('kategori');
+  if (!brandOptions.length) {
+    if (requestedCategory === 'yuzey-temizlik-havlusu') requestedCategory = 'yuzey-temizlik-havlusu-100';
+    if (requestedCategory === 'islak-mendil' && !categoryOptions.some(option => option.dataset.v11Filter === 'islak-mendil-90')) {
+      requestedCategory = 'islak-mendil-120';
+    }
+  }
   const requestedBrand = query.get('marka');
   const category = categoryOptions.some((option) => option.dataset.v11Filter === requestedCategory)
     ? requestedCategory : categoryFilters.dataset.v11Default;

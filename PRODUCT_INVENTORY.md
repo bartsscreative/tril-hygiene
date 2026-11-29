@@ -130,3 +130,7 @@ Makine tarafından okunabilir envanter [products-v11.json](site/assets/products-
 | TİRİL | Kiraz Çiçeği Kokulu Çok Amaçlı Yüzey Temizlik Havlusu | 100 | Bekleniyor | Müşteri onayına tabi |
 
 İki ürün de Premium Series. Ambalaj bilgisi beyaz sirke ve bikarbonat. V1.3 toplamı TİRİL 5, Permissive 9, genel 14.
+
+## V1.4 listeleme
+
+TİRİL filtreleri Tümü (5), 120’li Islak Mendil (3) ve 100’lü Yüzey Temizlik Havlusu (2). Permissive filtreleri Tümü (9), 90’lı Islak Mendil (3), 120’li Islak Mendil (3) ve 100’lü Yüzey Temizlik Havlusu (3). Sayılar mevcut ürün kayıtlarından hesaplanır. Genel kategori ilişkileri ve 14 detay rotası korunur.

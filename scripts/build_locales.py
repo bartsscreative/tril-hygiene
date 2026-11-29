@@ -68,6 +68,7 @@ def build(runtime=None):
     if runtime:
         draft(runtime, source)
     vocabulary = json.loads((LOCALES/'glossary.json').read_text(encoding='utf-8'))
+    vocabulary.update(json.loads((LOCALES/'v14.json').read_text(encoding='utf-8')))
     output = {}
     for index,lang in enumerate(LANGS):
         file = LOCALES/f'{lang}.json'

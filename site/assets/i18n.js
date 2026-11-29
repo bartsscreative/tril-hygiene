@@ -35,7 +35,7 @@
       document.title = originalTitle;
     } else {
       const pageHeading = document.querySelector('main h1');
-      if (pageHeading) document.title = `${normal(pageHeading.innerText)} | TİRİL Hygiene`;
+      if (pageHeading) document.title = `${normal(pageHeading.innerText || pageHeading.textContent)} | TİRİL Hygiene`;
     }
     const menu = document.querySelector('.v11-menu-toggle');
     menu.setAttribute('aria-label',window.tirilText(menu.getAttribute('aria-expanded') === 'true' ? 'Menüyü kapat' : 'Menüyü aç'));

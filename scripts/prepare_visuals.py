@@ -13,22 +13,23 @@ SURFACE_PRODUCTS = {
     'tiril-fresh-surface-cleaning-100': ('Ferah', '6830ede9b3c0dd66bc6a7b20098571aba4ba633eb7bcb76e28746e274e301311'),
     'tiril-cherry-blossom-surface-cleaning-100': ('Kiraz Çiçeği', 'fbccaabb7a27d7c19417e1d8f80c6ec9e910abd4304d44aa197dd54257dcf797'),
 }
-CARD_SIZES = '(max-width: 630px) calc(100vw - 58px), (max-width: 950px) 46vw, 365px'
-DETAIL_SIZES = '(max-width: 630px) calc(100vw - 64px), (max-width: 1224px) 46vw, 556px'
+CARD_SIZES = '(max-width: 630px) calc(100vw - 58px), (max-width: 950px) 46vw, 30vw'
+DETAIL_SIZES = '(max-width: 630px) calc(100vw - 64px), 46vw'
 
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def renditions(source, slug, widths, *, lossless, destination=ASSETS):
+def renditions(source, slug, widths, *, lossless, destination=ASSETS, maximum=None):
     with Image.open(source) as image:
         image.load()
         pixels = image.convert('RGBA' if 'A' in image.getbands() else 'RGB')
         native_width, native_height = pixels.size
         variants = []
         icc = image.info.get('icc_profile')
-        for width in sorted({min(w, native_width) for w in widths} | {native_width}):
+        largest = min(native_width, maximum) if maximum else native_width
+        for width in sorted({min(w, largest) for w in widths} | {largest}):
             full = width == native_width
             filename = f'{slug}.webp' if full else f'{slug}-{width}w.webp'
             target = destination / filename

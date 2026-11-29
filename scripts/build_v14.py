@@ -9,7 +9,7 @@ import re
 import subprocess
 
 from lxml import html
-from prepare_visuals import CARD_SIZES, DETAIL_SIZES, SURFACE_PRODUCTS, prepare, read_plan, srcset
+from prepare_visuals import ASSETS, CARD_SIZES, DETAIL_SIZES, SURFACE_PRODUCTS, prepare, read_plan, renditions, srcset
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -26,8 +26,6 @@ BRAND_MEDIA = {
 }
 SITE_LOGO = '<img src="~/assets/tiril-logo-original.jpg" width="4984" height="1857" alt="TİRİL">'
 FILTERS = {'': 'Tümü', 'yuzey-temizlik-havlusu': 'Yüzey Temizlik Havlusu', 'islak-mendil': 'Islak Mendil', 'islak-mendil-90': '90’lı Islak Mendil', 'islak-mendil-120': '120’li Islak Mendil'}
-TIRIL_FILTERS = {key: FILTERS[key] for key in ('', 'islak-mendil', 'islak-mendil-120', 'yuzey-temizlik-havlusu')}
-TIRIL_FILTERS['yuzey-temizlik-havlusu-100'] = '100’lü Yüzey Temizlik Havlusu'
 ICONS = {
     'pin': '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/>',
     'phone': '<path d="m7 3 3 5-2.2 2a17 17 0 0 0 6.2 6.2l2-2.2 5 3c.4.3.2 2-.6 3-1 1.3-3.5 1.2-6.2.2C8.1 18 4 13.9 2.7 8.6 2 5.7 2.6 3.3 4 3Z"/>',
@@ -84,7 +82,7 @@ def footer():
       <div>{link(SITE_LOGO, '', 'v11-logo')}
       <p>Gaziantep merkezli toptan hijyen ürünleri tedariki.</p></div>
       <div><h2>Hızlı Menü</h2>{''.join(link(label,path,extra=f'data-i18n="{key}"') for key,(label,path) in NAV.items())}</div>
-      <div><h2>Markalarımız</h2>{''.join(link(name,f'markalar/{brand}/') for brand,name in BRANDS.items())}</div>
+      <div id="markalarimiz"><h2>Markalarımız</h2>{''.join(link(name,f'markalar/{brand}/') for brand,name in BRANDS.items())}</div>
       <div><h2>İletişim</h2><address>{ADDRESS}<br><bdi>{PHONE}</bdi><br><bdi>{EMAIL}</bdi><br>{HOURS}</address></div>
       </div><div class="v11-wrap v11-footer-end"><span>© <time data-current-year>2026</time> TİRİL Hygiene. Tüm hakları saklıdır.</span>
       <div>{link('Gizlilik','gizlilik/')}{link('Çerez Politikası','cerez-politikasi/')}</div>
@@ -143,9 +141,10 @@ def read_products(pages, visuals):
     return products
 
 
-def responsive_image(asset, alt, sizes, *, classes='', priority=False):
+def responsive_image(asset, alt, sizes, *, classes='', priority=False, deferred=False):
     loading = 'fetchpriority="high" loading="eager"' if priority else 'loading="lazy" decoding="async"'
-    return f'<img class="{classes}" src="~/assets/{asset["src"]}" srcset="{srcset(asset)}" sizes="{sizes}" width="{asset["width"]}" height="{asset["height"]}" alt="{escape(alt)}" {loading}>'
+    prefix = 'data-' if deferred else ''
+    return f'<img class="{classes}" {prefix}src="~/assets/{asset["src"]}" {prefix}srcset="{srcset(asset)}" sizes="{sizes}" width="{asset["width"]}" height="{asset["height"]}" alt="{escape(alt)}" {loading}>'
 
 
 def product_cards(products, compact=False):
@@ -154,7 +153,7 @@ def product_cards(products, compact=False):
     for p in products:
         slug = p['route'].split('/')[1]
         classes = 'v11-product v13-contain' if compact and p.get('contain') else 'v11-product'
-        alias = ' data-v13-category-alias="yuzey-temizlik-havlusu-100"' if p.get('responsive') else ''
+        alias = ' data-v13-category-alias="yuzey-temizlik-havlusu-100"' if p['category'] == 'yuzey-temizlik-havlusu' and p['count'] == 100 else ''
         if p.get('responsive'):
             sizes = '(max-width: 630px) 43vw, (max-width: 950px) 30vw, 180px' if compact else CARD_SIZES
             photo = responsive_image(p['responsive'], p['name'], sizes)
@@ -178,16 +177,59 @@ def category_cards(slots):
     return f'<div class="v11-category-grid">{"".join(rendered)}</div>'
 
 
-def home(featured, slots):
+def hero_slider(products, slots):
+    scenes = [
+        ('TİRİL | TOPTAN ISLAK MENDİL ÇÖZÜMLERİ', 'Islak mendilde güvenilir toptan çözüm ortağınız',
+         'Kurumsal müşteriler için geniş ürün gamı ve TİRİL güvencesi.',
+         quote() + '<a class="v11-button v11-outline" href="#markalarimiz">Markalarımızı Keşfet</a>', []),
+        ('TİRİL · 120', 'Her dokunuşta ferahlık.', 'Beyaz Çiçekler, Gül ve Remmy Parfüm koleksiyonu.',
+         link('TİRİL Koleksiyonunu Keşfet', 'markalar/tiril/', 'v11-button'), ['tiril-white-flowers-120','tiril-rose-120','tiril-remmy-120']),
+        ('TİRİL · 100', 'Temizlikte pratik çözümler.', 'İki farklı kokuyla 100 adet çok amaçlı yüzey temizlik havlusu.',
+         link('Yüzey Temizlik Ürünlerini Keşfet', 'kategoriler/yuzey-temizlik-havlusu/?marka=tiril', 'v11-button'),
+         ['tiril-fresh-surface-cleaning-100','tiril-cherry-blossom-surface-cleaning-100']),
+        ('Permissive', 'Günlük hijyende ferahlık.', 'Islak mendil ve yüzey temizlik havlusu koleksiyonunu inceleyin.',
+         link('Permissive Koleksiyonunu Keşfet', 'markalar/permissive/', 'v11-button'), []),
+    ]
+    by_slug = {p['route'].split('/')[1]: p for p in products}
+    slides = []
+    dots = []
+    for idx, (eyebrow, title, desc, actions, slugs) in enumerate(scenes):
+        if slugs:
+            photos = []
+            for slug in slugs:
+                item = by_slug[slug]
+                asset = item.get('responsive') or renditions(ASSETS / item['images'][0], slug + '-hero', (480, 960), lossless=False, maximum=1440)
+                photos.append(responsive_image(asset, item['name'], '(max-width: 650px) 46vw, 27vw', deferred=True))
+            media = f'<div class="v14-collection v14-count-{len(slugs)}">{"".join(photos)}</div>'
+        else:
+            asset = slots.get('hero-home' if idx == 0 else 'hero-permissive')
+            media = responsive_image(asset, '', '(max-width: 650px) 100vw, 64vw', classes='v14-hero-photo', priority=idx == 0, deferred=idx != 0) if asset else (
+                '<img class="v14-hero-photo" src="~/assets/v11-hero-reference.webp" alt="" width="1006" height="281" fetchpriority="high">')
+        active = ' data-active' if idx == 0 else ' inert'
+        heading = 'h1' if idx == 0 else 'h2'
+        slides.append(f'''<article id="hero-scene-{idx+1}" class="v14-slide"{active}>
+          <div class="v11-wrap v14-scene-layout"><div class="v14-scene-copy">
+          <p class="v11-eyebrow">{eyebrow}</p><{heading}>{title}</{heading}>
+          <p>{desc}</p><div class="v11-actions">{actions}</div></div>
+          <div class="v14-scene-media">{media}</div></div></article>''')
+        current = ' aria-current="true"' if idx == 0 else ''
+        dots.append(f'<button type="button" data-scene="{idx}" aria-controls="hero-scene-{idx+1}" aria-label="{title}"{current}></button>')
+    arrow = icon('arrow')
+    return f'''<section class="v14-hero" data-slider aria-label="Öne çıkan koleksiyonlar">
+      <div class="v14-stage">{"".join(slides)}</div>
+      <div class="v11-wrap v14-controls" hidden>
+      <div class="v14-progress" aria-hidden="true"><i></i></div>
+      <button type="button" data-prev aria-label="Önceki sahne">{arrow}</button>
+      <div class="v14-dots">{"".join(dots)}</div>
+      <button type="button" data-next aria-label="Sonraki sahne">{arrow}</button>
+      <button type="button" data-pause aria-pressed="false"><span>Duraklat</span><span hidden>Oynat</span></button>
+      <span class="v14-sr" data-slide-status aria-live="polite"></span></div></section>'''
+
+
+def home(featured, slots, products):
     advantages = [('shield','Güvenilir Kalite','Ürün bilgilerine kolay erişim.'), ('box','Geniş Ürün Gamı','İhtiyaca uygun seçenekler.'),
                   ('support','Kurumsal Destek','Toptan alımlar için iletişim.'), ('leaf','Sürdürülebilir Yaklaşım','Planlı toptan tedarik.')]
-    asset = slots.get('hero-home')
-    hero = responsive_image(asset, '', '(max-width: 630px) 100vw, 66vw', classes='v13-hero-photo', priority=True) if asset else ''
-    return f'''<section class="v11-hero"><div class="v11-hero-art" aria-hidden="true">{hero}</div><div class="v11-wrap v11-hero-inner">
-      <p class="v11-eyebrow">TİRİL | TOPTAN ISLAK MENDİL ÇÖZÜMLERİ</p>
-      <h1>Islak mendilde güvenilir<br> toptan çözüm ortağınız</h1>
-      <p>Kurumsal müşteriler için geniş ürün gamı, yüksek kalite ve TİRİL güvencesi.</p>
-      <div class="v11-actions">{quote()}{link('Ürünleri İncele','urunler/','v11-button v11-outline')}</div></div></section>
+    return f'''{hero_slider(products, slots)}
       <section class="v11-wrap v11-advantages" aria-label="Kurumsal avantajlar">{''.join(f'<div>{icon(mark)}<div><h2>{title}</h2><p>{desc}</p></div></div>' for mark,title,desc in advantages)}</section>
       <section class="v11-wrap v11-home-section" id="urun-kategorileri"><div class="v11-section-heading"><div><p class="v11-eyebrow">Ürün Kategorileri</p><h2>Ürün Kategorileri</h2><p>Toptan ıslak mendil ürünlerimizi kategorilere göre keşfedin.</p></div>{link('Tüm Kategoriler '+icon('arrow'),'kategoriler/','v11-text-link')}</div>{category_cards(slots)}</section>
       <section class="v11-wrap v11-home-section v11-featured" id="one-cikanlar"><p class="v11-eyebrow">Öne Çıkan Ürünler</p><h2>Öne Çıkan Ürünler</h2><p>Toptan alımlara uygun ürünlerimizi keşfedin.</p>{product_cards(featured, compact=True)}</section>{offer()}'''
@@ -198,25 +240,21 @@ def title_block(title, description='', label=''):
 
 
 def listing(products, route='urunler/', category='', brand=''):
-    if brand == 'tiril':
-        counts = {'': len(products), 'islak-mendil': 0, 'islak-mendil-120': 0,
-                  'yuzey-temizlik-havlusu': 0, 'yuzey-temizlik-havlusu-100': 0}
-        for product in products:
-            key = product['category']
-            if key.startswith('islak-mendil-'):
-                counts['islak-mendil'] += 1
-            if key in counts:
-                counts[key] += 1
-            if key == 'yuzey-temizlik-havlusu' and product['count'] == 100:
-                counts['yuzey-temizlik-havlusu-100'] += 1
-        choices = {key: f'{label} ({counts[key]})' for key,label in TIRIL_FILTERS.items() if counts[key]}
+    if brand:
+        choices = {'': f'Tümü ({len(products)})'}
+        for key, label in [('islak-mendil-90', '90’lı Islak Mendil'), ('islak-mendil-120', '120’li Islak Mendil'),
+                           ('yuzey-temizlik-havlusu-100', '100’lü Yüzey Temizlik Havlusu')]:
+            source_category = 'yuzey-temizlik-havlusu' if key.endswith('-100') else key
+            count = sum(p['category'] == source_category and (not key.endswith('-100') or p['count'] == 100) for p in products)
+            if count:
+                choices[key] = f'{label} ({count})'
     elif category == 'islak-mendil':
         choices = {key: FILTERS[key] for key in ('islak-mendil', 'islak-mendil-90', 'islak-mendil-120')}
     elif category:
         choices = {category: FILTERS[category]}
     else:
         choices = FILTERS
-    category_links = ''.join(link(label, route + (f'?kategori={key}' if key else ''), 'v11-button v11-outline v11-small', f'data-v11-filter="{key}" data-i18n="category.{key or "all"}.name"' + (' aria-current="true"' if key==category else '')) for key,label in choices.items() if brand != 'permissive' or not key or any(p['category'].startswith(key) for p in products))
+    category_links = ''.join(link(label, route + (f'?kategori={key}' if key else ''), 'v11-button v11-outline v11-small', f'data-v11-filter="{key}" data-i18n="category.{key or "all"}.name"' + (' aria-current="true"' if key==category else '')) for key,label in choices.items())
     brand_links = '' if brand else ''.join(link(label, route + (f'?marka={key}' if key else ''), 'v11-button v11-outline v11-small', f'data-v12-brand-filter="{key}"' + (' aria-current="true"' if not key else '')) for key,label in {'': 'Tüm Markalar', **BRANDS}.items())
     brand_controls = f'<div class="v12-brand-filters" aria-label="Ürün markaları">{brand_links}</div>' if brand_links else ''
     return f'''<div class="v11-filters" aria-label="Ürün kategorileri" data-v11-default="{category}">{category_links}</div>{brand_controls}
@@ -348,8 +386,10 @@ def document(source, route, main=None, title=None, hero=None):
     head.append(html.Element('script', src=f'{base}assets/v12.js', defer=''))
     head.append(html.Element('script', src=f'{base}assets/locales.js', defer=''))
     head.append(html.Element('script', src=f'{base}assets/i18n.js', defer=''))
+    head.append(html.Element('script', src=f'{base}assets/v14.js', defer=''))
     if main and 'v13-' in main:
         head.append(html.Element('link', rel='stylesheet', href=f'{base}assets/v13.css'))
+    head.append(html.Element('link', rel='stylesheet', href=f'{base}assets/v14.css'))
     if not route:
         attributes = {'rel':'preload','as':'image','fetchpriority':'high'}
         if hero:
@@ -373,6 +413,7 @@ def document(source, route, main=None, title=None, hero=None):
     body.append(html.fragment_fromstring(header(route)))
     body.append(inner)
     body.append(html.fragment_fromstring(footer()))
+    body.append(html.fragment_fromstring('<button type="button" class="v14-top" hidden aria-label="Sayfanın başına dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>'))
     doc.set('class','theme-tril v11 v12')
     result = html.tostring(doc, encoding='unicode', doctype='<!doctype html>')
     result = result.replace('~/assets/', f'{base}assets/')
@@ -393,7 +434,7 @@ def build(pages, visual_sources):
     tiril = [p for p in products if p['brand']=='tiril']
     category_nav = '<nav class="v12-subcategories" aria-label="Islak Mendil alt kategorileri">' + ''.join(link(FILTERS[k], f'kategoriler/{k}/', 'v11-text-link') for k in ('islak-mendil-90','islak-mendil-120')) + '</nav>'
     new = {
-        '': ('Anasayfa', home(featured, slots)),
+        '': ('Anasayfa', home(featured, slots, products)),
         'urunler/': ('Ürün Kataloğu', subhero('Ürün Kataloğu','Koleksiyonları marka ve kategoriye göre keşfedin.') + f'<section class="v11-wrap v12-section">{listing(products)}</section>'),
         'kategoriler/': ('Ürün Kategorileri', subhero('Ürün Kategorileri','İhtiyacınıza uygun ürün grubunu seçin.') + f'<section class="v11-wrap v12-section v12-category-index">{category_cards(slots)}{category_nav}</section>'),
         'kategoriler/islak-mendil/': ('Islak Mendil', subhero('Islak Mendil','90 ve 120 yapraklı ıslak mendil grupları.') + f'<section class="v11-wrap v12-section">{listing(wipes,"kategoriler/islak-mendil/", "islak-mendil")}{category_nav}</section>'),
