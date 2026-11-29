@@ -1,0 +1,25 @@
+{
+  "featured": {
+    "active": "mixed",
+    "selections": {
+      "mixed": [
+        {"product": "tiril-white-flowers-120"},
+        {"product": "tiril-fresh-surface-cleaning-100", "label": "TİRİL Ferah Yüzey Havlusu", "contain": true},
+        {"product": "permissive-islak-mendil-120", "label": "Permissive Lavanta Islak Mendil", "contain": true}
+      ],
+      "v1.2.1": [
+        {"product": "tiril-white-flowers-120"},
+        {"product": "tiril-rose-120"},
+        {"product": "tiril-remmy-120"}
+      ]
+    }
+  },
+  "slots": {
+    "hero-home": {"dimensions": [3840, 1080], "approved": false, "widths": [768, 1440, 1920, 2560]},
+    "hero-tiril": {"dimensions": [2560, 960], "approved": false, "preview": [2048, 768], "widths": [480, 960, 1440]},
+    "hero-permissive": {"dimensions": [2560, 960], "approved": false, "preview": [2048, 768], "widths": [480, 960, 1440]},
+    "category-surface": {"dimensions": [1600, 480], "approved": false, "widths": [480, 960]},
+    "category-wipes": {"dimensions": [1600, 480], "approved": false, "widths": [480, 960]},
+    "about-corporate": {"dimensions": [1920, 1080], "approved": false, "widths": [480, 960, 1440]}
+  }
+}

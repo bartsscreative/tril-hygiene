@@ -77,7 +77,6 @@
 
 .v11-hero { min-height: 281px; position: relative; isolation: isolate; background: #faeee6; overflow: clip; }
 .v11-hero-art { position: absolute; z-index: -1; inset-block: 0; inset-inline-end: 0; width: min(68%, max(60.2%, calc((100vw - 1128px) / 2 + 730px))); background: linear-gradient(90deg,#faeee6,transparent 11%), url('v11-hero-reference.webp') center center / cover no-repeat; }
-.v11[dir='rtl'] .v11-hero-art { transform: scaleX(-1); }
 .v11-hero-inner { padding-block: 27px 32px; }
 .v11-eyebrow { color: var(--v11-secondary); font-size: 11px; font-weight: 700; letter-spacing: .16em; line-height: 1.3; text-transform: uppercase; }
 .v11-hero .v11-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
@@ -103,7 +102,8 @@
 .v11-category::before { content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline-end: 0; width: 62%; background-position: center; background-size: cover; background-repeat: no-repeat; }
 .v11-category-surface::before { background-image: linear-gradient(90deg,#f1dfd0,transparent 31%),url('v11-category-surface-reference.webp'); }
 .v11-category-wipes::before { background-image: linear-gradient(90deg,#f1dfd0,transparent 31%),url('v11-category-wipes-reference.webp'); }
-.v11[dir='rtl'] .v11-category::before { transform: scaleX(-1); }
+[dir='rtl'] .v11-category span svg, [dir='rtl'] .v11-text-link svg, [dir='rtl'] .v11-small svg { transform: scaleX(-1); }
+[dir='rtl'] .v11-main, [dir='rtl'] .v12-contact-fields :is(input,textarea,select) { text-align: start; }
 .v11-category:hover { background: #ead2bf; }
 .v11-category h3 { font-size: 22px; font-weight: 700; line-height: 1.12; }
 .v11-category p { font-size: 14px; margin-top: 4px; }
@@ -180,6 +180,11 @@
 }
 
 @media (max-width: 630px) {
+  .v11:not([lang='tr']) .v11-page-title h1,
+  .v11:not([lang='tr']) .v11-featured h3,
+  .v11:not([lang='tr']) .catalog-wholesale figcaption { overflow-wrap: anywhere; }
+  .v11:not([lang='tr']) .catalog-actions { flex-wrap: wrap; }
+  .v11:not([lang='tr']) .catalog-actions > a { white-space: normal; text-align: center; min-height: 48px; height: auto; }
   .v11-wrap, .v11-header .v11-wrap, .v11-hero-inner { width: calc(100% - 32px); }
   .v11-top div > span:nth-child(2) { display: none; }
   .v11-hero { display: flex; flex-direction: column; }

@@ -11,7 +11,7 @@ let statusTimer;
 function showDemoStatus() {
   clearTimeout(statusTimer);
   status.hidden = false;
-  status.textContent = demoMessage;
+  status.textContent = window.tirilText?.(demoMessage) ?? demoMessage;
   statusTimer = setTimeout(() => { status.hidden = true; }, 3600);
 }
 

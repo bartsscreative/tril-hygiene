@@ -32,7 +32,7 @@ if (categoryFilters) {
   let count = 0;
   for (const product of document.querySelectorAll('[data-v11-category]')) {
     const productCategory = product.dataset.v11Category;
-    const matchCategory = !category || productCategory === category || productCategory.startsWith(`${category}-`);
+    const matchCategory = !category || productCategory === category || productCategory.startsWith(`${category}-`) || product.dataset.v13CategoryAlias === category;
     product.hidden = !matchCategory || Boolean(brand && product.dataset.v11Brand !== brand);
     if (!product.hidden) count += 1;
   }
@@ -63,7 +63,8 @@ if (gallery) {
   openButton.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    selectImage(current);
+    if (openButton.hasAttribute('data-gallery-original')) zoomedImage.src = openButton.href;
+    else selectImage(current);
     dialog.showModal();
   });
   dialog.querySelector('[data-gallery-close]').addEventListener('click', () => dialog.close());
@@ -89,5 +90,9 @@ document.querySelector('[data-v12-print]')?.addEventListener('click', () => wind
 const permissiveCatalog = document.querySelector('[data-catalog-brand="permissive"]');
 const legacyCatalogAnchors = new Set(['#yuzey-temizlik-havlusu', '#islak-mendil-90', '#islak-mendil-120', '#toptan']);
 if (permissiveCatalog && legacyCatalogAnchors.has(location.hash)) {
-  location.replace(permissiveCatalog.href + location.hash);
+  const target = new URL(permissiveCatalog.href);
+  const language = new URLSearchParams(location.search).get('lang');
+  if (language) target.searchParams.set('lang', language);
+  target.hash = location.hash;
+  location.replace(target.href);
 }

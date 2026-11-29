@@ -1,16 +1,7 @@
-# Eksik Varlıklar ve Onaylar
+# Eksik varlıklar ve onaylar
 
-| Kalem | Durum | Müşteri demosu |
-| --- | --- | --- |
-| Bağımsız onaylı hero ve iki kategori fotoğrafı | Ayrı dosya olarak bulunamadı | Referanstaki metinsiz fotoğraf bölgeleri ayrıldı. Bağımsız dosyaların onayı bekleniyor. |
-| Referanstaki TİRİL Limon 100’lü ve Lavanta 90’lı | Kaynak katalogda TİRİL kaydı ve onaylı ambalaj eşlemesi bulunamadı | Öne çıkan ürünlerde eklerle doğrulanan üç TİRİL ürünü gösterilir. |
-| Premium Sirke ve Mavi Yeşil yüzey havlusu ekleri | Görselde doğrulanabilir marka ve SKU bulunamadı | Marka eşlemesi bekliyor. |
-| TİRİL 120’li üç ürünün SKU ve teknik föyleri | Eklerde doğrulanamadı | Paket üzerindeki marka, koku, kapak ve adet kullanıldı. |
-| EN, AR, DE, RU, ES nihai çevirileri | Onaylı metin bekleniyor | Canlı demoda Türkçe içerik ve çeviri durumu uyarısı |
-| Nihai gizlilik ve çerez politikaları | Müşteri metni bekleniyor | Statik demoya özel kısa açıklamalar |
-| Onaylı TİRİL katalog PDF’si ve özgün kapak | Bulunamadı | E-katalog kartı mevcut ürün görselini, alt sayfa gerçek ürün listesini gösterir. PDF indirme bağlantısı yoktur. |
-| Permissive indirilebilir PDF ve bağımsız kapak | Kaynakta ayrı PDF veya kapak bulunamadı | Mevcut web kataloğu, görsel olarak koleksiyon fotoğrafı ve tarayıcı yazdırma/PDF seçeneği kullanılır. |
-| Onaylı firma konum bağlantısı | Güncel kaynak iletişim sayfasında bulunamadı | Kaynakta doğrulanan adres metin olarak görünür. |
-| Kurumsal değer metni | Müşteri onayı bekleniyor | Hakkımızda sayfasında taslak olarak etiketlendi. |
-
-TİRİL ve Permissive logo dosyaları bulundu. Eklerdeki üç TİRİL ambalaj dosyası önizleme için arşivlendi. Kurumsal iletişim bilgileri güncel Acar Hijyen kaynağındaki karşılığıyla kullanıldı.
+- TİRİL onaylı katalog PDF’si.
+- Bartss görsel onayı ve istenen doğal 2560 × 960 px marka hero dosyaları. Mevcut konseptlerin doğal boyutu 2048 × 768 px.
+- İsteğe bağlı yüksek çözünürlüklü ana hero, kategori ve kurumsal görsel kaynakları. Eski onaylı kompozisyon korunuyor.
+- İki yeni ürün için müşteri onaylı ticari adlar, teknik kayıtlar, varsa stok kodu ve barkod.
+- İngilizce, Arapça, Almanca, Rusça ve İspanyolca demo metinlerinin nihai ticari onayı.

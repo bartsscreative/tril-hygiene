@@ -1,6 +1,7 @@
 /.venv/
 /qa/
 /release/
+/visual-source/
 /scripts/__pycache__/
 *.local
 .env*

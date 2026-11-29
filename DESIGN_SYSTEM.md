@@ -18,3 +18,7 @@ Bartss onaylı yazı tipleri Outfit ve Figtree’dir. V1.2’deki ağırlıklar,
 Masaüstü **Markalarımız** menüsü hover, tıklama, ArrowDown ve Escape ile çalışır. 950 px ve altında dokunarak açılan menü kullanılır. Dikey katalog kartları masaüstünde üç, tablette iki, 630 px ve altında tek sütundur. Görseller `object-fit: contain` ile gösterilir. Buton ve mobil menü geçişleri 210 ms, açılış geçişi 245 ms. `prefers-reduced-motion` hareketleri kapatır.
 
 Ana sayfa hero ve kategori görselleri referansın metinsiz bölümlerinden gelir. Öne çıkan yatay kartlar mevcut görsel kadrajını yaklaşık yüzde 15 büyütür. Marka hero alanları mevcut marka fotoğraflarını kullanır. Detay galerileri tam özgün fotoğrafları ve birden fazla görselde küçük resimleri sunar.
+
+## V1.3
+
+V1.2.1 renkleri, başlık ölçeği, Outfit, Figtree ve Noto Sans Arabic korunur. TİRİL marka hero alanının logo tekrarı kaldırıldı. İki marka aynı hero oranını ve buton sistemini kullanır. Arapça metin ve yön oklarına RTL uygulanır. Fotoğraflar ve logolar kaynak yönünü korur.

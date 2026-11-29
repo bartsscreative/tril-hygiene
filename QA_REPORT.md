@@ -1,28 +1,34 @@
-# TİRİL Hygiene V1.2.1 — Canlı Demo QA
+# V1.3 kalite güvence raporu
 
-**PASS · GitHub Pages müşteri demosu doğrulandı · 28 Kasım 2026**
-
-[Canlı demo](https://bartsscreative.github.io/tril-hygiene/) · [V1.2.1 etiketi](https://github.com/bartsscreative/tril-hygiene/tree/v1.2.1) · [Canlı QA’da doğrulanan Actions çalışması](https://github.com/bartsscreative/tril-hygiene/actions/runs/46143677430)
+29 Kasım 2026 · Chrome ve Playwright · Yerel GitHub Pages alt dizin önizlemesi
 
 | Kontrol | Sonuç | Kanıt |
 | --- | --- | --- |
-| Bartss onayı ve tasarım kilidi | PASS | `site/` ağaç kimliği hem onaylı `v1.2` hem V1.2.1 için `8ab49b20c9da47d9ce2bf24a04eed17b0ce3e40f`. Ana sayfa, markalar, responsive düzen, renkler, başlıklar ve görseller birebir aynı. |
-| Outfit, Figtree ve Arapça desteği | PASS | Canlı CSS’de Outfit/Figtree font zinciri, 600 hero başlık ağırlığı ve Noto Sans Arabic tanımı doğrulandı. 11 WOFF2, 1 TTF ve 4 OFL dosyası yerel baytlarla eşleşti. |
-| Canlı rotalar ve dosyalar | PASS | 28 sayfa ve 65 varlık HTTP 200 döndü ve yerel çıktıyla bayt düzeyinde eşleşti. 864 belge bağlantısı/varlık referansı ve 45 kaynak varlığı hash kontrolünden geçti. |
-| Ürün detayları ve galeriler | PASS | 12 ürün detayı açıldı. 12 galeride büyütme, Escape ile kapanma ve odak dönüşü doğrulandı. Dokuz çok görselli galeride küçük resim ve ok tuşu geçişi test edildi. |
-| Masaüstü ve mobil menüler | PASS | TİRİL ve Permissive sırası, masaüstünde klavye/tıklama, mobilde iki seviyeli Escape ve marka rotalarına geçiş doğrulandı. |
-| Marka ve kategori filtreleri | PASS | Permissive’de yüzey, 90’lı ve 120’li gruplar üçer sonuç verdi. Birleşik filtrelerde TİRİL + 90’lı boş sonuç ve Permissive + 90’lı/120’li üçer sonuç doğrulandı. |
-| E-katalog | PASS | İki marka bağlantısı ve eski `#islak-mendil-90` adresinden Permissive kataloğuna geçiş doğrulandı. Yazdırma kontrolleri görünür. TİRİL ürün listesi mevcut. |
-| Demo formu ve kişisel veri | PASS | Yedi alan devre dışı ve isimsiz. Formun gönderim hedefi yok. Düğme demo uyarısı gösterdi. Testte veri girilmedi. |
-| CSP ve dizinleme | PASS | 28 sayfada `noindex, nofollow`, `form-action 'none'` ve `connect-src 'none'` doğrulandı. |
-| Onaysız dil seçenekleri | PASS | EN, AR, DE, RU ve ES seçimleri Türkçe içeriği ve çeviri durumu uyarısını gösterdi. |
-| Tarayıcı konsolu | PASS | 28 rota, galeri ve menü akışlarında hata veya uyarı görülmedi. |
-| Yalnızca site yayını | PASS | `.github/workflows/pages.yml` aynı. Yayın girdisi `site/`. Belge, betik, QA çıktısı ve ZIP için canlı URL 404 döndü. |
-| Alan adı kapsamı | PASS | HTTPS müşteri demosu `bartsscreative.github.io/tril-hygiene/` adresinde. Özel alan adı ve DNS üzerinde işlem yapılmadı. |
-| Canlı ekran görüntüleri | PASS | Masaüstü 1440 × 900 ve mobil 390 × 844 görünüm alanlarında çekildi. Tarayıcı çerçevesi ve kaydırma payı JPEG ölçülerini etkileyebilir. |
+| Rotalar ve yerel dosyalar | PASS | 30 HTML, 1.059 bağlantı ve dosya referansı, 84 HTTP varlığı. Yerel HTTP dosyaları diskle birebir eşleşti. |
+| Ürün envanteri | PASS | 5 TİRİL, 9 Permissive, 14 detay rotası ve sıkı marka ayrımı. |
+| Ambalajlar | PASS | İki özgün PNG için SHA-256 kontrolü, tam boy kayıpsız WebP için piksel eşitliği ve 45 kaynak dosyada hash doğrulaması. |
+| Filtreler ve boş durum | PASS | Beş TİRİL filtresi, yüzey kategori ve marka kesişimleri, İspanyolca boş sonuç ve dolu durumda mesajın gizlenmesi. |
+| Galeriler | PASS | 14 detayda görsel açma ve Escape. Yeni iki ürün tam boy özgün PNG açıyor, sayfa içi görsel WebP ve contain. |
+| E-katalog ve menü | PASS | Eski katalog derin bağlantısı, TİRİL koleksiyonu, klavye ile marka menüsü, mobil açılış ve dil geçmişi. |
+| Demo güvenliği | PASS | 30 rotada CSP ve noindex, nofollow. Yedi form alanı devre dışı, gönderim tıklamasında demo mesajı. |
+| Öne çıkanlar | PASS | Üç statik yuva. TİRİL 120, TİRİL 100 ve Permissive ürün bağlantıları. |
+| Hero görsel entegrasyonu | PASS | İki farklı ambalajsız kompozisyon, TİRİL hero logo tekrarı kaldırıldı. Global ve footer logoları korundu. |
+| Hedef hero çözünürlüğü | FAIL | Üretilen kaynaklar doğal 2048 × 768 px. 2560 × 960 px hedefi bekliyor. |
+| Görsel yükleme altyapısı | PASS | WebP, boyut tanımları, srcset, önden yüklenen ana hero ve alt görsellerde lazy loading doğrulandı. |
+| Görsel aktarım ölçümü | PASS | Chrome Resource Timing ile 390 px görünümde 480w, 1440 px görünümde 960w adayları seçildi. Mobilde marka hero görselleri 7.934 ve 13.664 bayt, ürünler 135.122 ve 145.194 bayt. Saha ölçümü yapılmadı. |
+| TİRİL PDF | FAIL | Onaylı PDF sağlanmadı. Beş ürünlük HTML katalog mevcut. |
 
-Onaylı katalog PDF’leri teslim edilene kadar kataloglar web sayfası olarak sunulur. Yazdırma penceresinden dosya oluşturulması canlı QA kapsamına dahil edilmedi.
+## Dil ve responsive sonuçları
 
-- [Canlı masaüstü ekran görüntüsü](qa/v1.2.1/desktop.jpg)
-- [Canlı mobil ekran görüntüsü](qa/v1.2.1/mobile.jpg)
-- [Canlı rota ve galeri ölçümleri](qa/v1.2.1/routes.json)
+30 rota × 6 dil × 7 genişlik, toplam 1.260 görünüm. Genişlikler 1920, 1440, 1366, 1024, 768, 390 ve 360 px. Navigasyonun çevrilmiş olduğu, sayfa başlığı, HTML dil ve yönü ile yatay taşma ölçüldü. İlk tam turda beş adet 360 px taşma bulundu. Düzeltilen her görünüm ayrı Chrome turunda sıfır taşmayla doğrulandı.
+
+| Dil | Tarayıcı işlevi | Ticari metin onayı |
+| --- | --- | --- |
+| Türkçe | PASS | Kaynak içerik |
+| İngilizce | PASS | FAIL · Ana dil editörü ve müşteri onayı bekleniyor |
+| Arapça | PASS · RTL | FAIL · Ana dil editörü ve müşteri onayı bekleniyor |
+| Almanca | PASS | FAIL · Ana dil editörü ve müşteri onayı bekleniyor |
+| Rusça | PASS | FAIL · Ana dil editörü ve müşteri onayı bekleniyor |
+| İspanyolca | PASS | FAIL · Ana dil editörü ve müşteri onayı bekleniyor |
+
+Beş çeviri paketinde 458/458 kaynak dizesi mevcut. Anahtar kapsamı, her metnin dil uzmanı tarafından anlam düzeyinde onaylandığı anlamına gelmez. Chrome kayıtları, ekran görüntüleri ve ambalaj karşılaştırması `qa/v1.3/` içindedir. Yerel V1.3 çalışmasında canlı yayın yapılmadı.

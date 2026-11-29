@@ -1,17 +1,12 @@
-# TİRİL Hygiene V1.2.1
+# TİRİL Hygiene V1.3
 
-TİRİL ve Permissive için ayrı marka sayfaları bulunan statik müşteri demosu. [Proje bilgileri](PROJECT.md)
-
-## Yerel önizleme
+[Proje bilgileri](PROJECT.md) · [Test raporu](QA_REPORT.md)
 
 ```sh
-python scripts/preview.py --port 4175
+python scripts/preview.py --port 4178
+python scripts/verify.py http://127.0.0.1:4178/tril-hygiene/
 ```
 
-[V1.2.1 yerel demo](http://127.0.0.1:4175/tril-hygiene/) · [GitHub Pages müşteri demosu](https://bartsscreative.github.io/tril-hygiene/)
+Statik çıktı `site/` içindedir. Python ve lxml ile `python scripts/build_v13.py`, ardından `python scripts/build_locales.py` çalıştırılarak yeniden üretilir. Git arşivi dışında başlangıç site kopyası `--baseline` ile belirtilebilir. Görsel türevler Pillow ile `python scripts/prepare_visuals.py` üzerinden üretilir.
 
-`site/` statik önizleme çıktısıdır. V1.0 kaynak rotalarından yeniden üretmek için Python 3 ve `lxml` ile `python scripts/build_v12.py` çalıştırılır. Git deposu dışında `--baseline /path/to/v1.0/site` kullanılır.
-
-Yerel alt dizin ve dosya kontrolü `python scripts/verify.py http://127.0.0.1:4175/tril-hygiene/` ile çalıştırılır. Canlı yayın kontrolü aynı betikle GitHub Pages adresi verilerek yapılır.
-
-V1.0 arşivleme betiği `scripts/capture.py` orijinal kaynak yakalama işlemini tanımlar. Yeniden arşivleme işlemi V1.0 için ayrı bir çalışma kopyasında yapılır.
+Tarayıcı testi için Node ve Playwright ile `node scripts/qa_v13.cjs` çalıştırılır. `TIRIL_PREVIEW`, `TIRIL_PLAYWRIGHT` ve `TIRIL_CHROME` ortam değişkenleri sırasıyla başka bir önizleme adresi, Playwright modül yolu ve Chrome çalıştırılabilir dosyası seçer.

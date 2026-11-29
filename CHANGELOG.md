@@ -1,5 +1,13 @@
 # Değişiklik Kaydı
 
+## V1.3
+
+- İki TİRİL 100’lü yüzey havlusu ve mevcut 12 ürünle toplam 14 ürün.
+- Beş yeni dil paketi, yerel dil seçimi, URL geçmişi ve Arapça RTL.
+- TİRİL marka hero alanındaki ikinci logo kaldırıldı. Her iki marka için ayrı kurumsal hijyen görseli ve responsive WebP adayları eklendi.
+- V1.3 Bartss yerel inceleme sürümü.
+
+
 ## V1.2.1 · GitHub müşteri demosu · 28 Kasım 2026
 
 - Bartss, V1.2 arayüzünü ve mevcut Outfit/Figtree yazı tiplerini müşteri demosu için onayladı.

@@ -259,5 +259,117 @@
       "tiril-remmy-120.jpg"
     ],
     "catalog": "markalar/tiril/e-katalog/"
+  },
+  {
+    "route": "urunler/tiril-fresh-surface-cleaning-100/",
+    "brand": "tiril",
+    "category": "yuzey-temizlik-havlusu",
+    "count": 100,
+    "name": "TİRİL Ferah Kokulu Çok Amaçlı Yüzey Temizlik Havlusu",
+    "sku": null,
+    "variant": "Ferah kokulu",
+    "status": "draft",
+    "series": "Premium Series",
+    "description": "Ambalaj üzerinde beyaz sirke ve bikarbonat belirtilir.",
+    "short_description": "Premium Series · Ferah kokulu · 100 adet",
+    "specs": {
+      "Marka": "TİRİL",
+      "Seri": "Premium Series",
+      "Kategori": "Yüzey Temizlik Havlusu",
+      "Yaprak": "100 adet",
+      "Varyant": "Ferah kokulu",
+      "Ambalaj üzerindeki içerik": "Beyaz sirke ve bikarbonat"
+    },
+    "images": [
+      "tiril-fresh-surface-cleaning-100.png"
+    ],
+    "responsive": {
+      "src": "tiril-fresh-surface-cleaning-100.webp",
+      "width": 1672,
+      "height": 941,
+      "variants": [
+        {
+          "file": "tiril-fresh-surface-cleaning-100-480w.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 135122,
+          "sha256": "bbbdf394aed9d40775645a0e334c27b16250c7a7273a0ba0f20fcf2a3f3ef01c"
+        },
+        {
+          "file": "tiril-fresh-surface-cleaning-100-960w.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 475236,
+          "sha256": "89e9f7496327537d48f294cfaa0218385e98d352bd17d0b58733d5d871b71c94"
+        },
+        {
+          "file": "tiril-fresh-surface-cleaning-100.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 1222976,
+          "sha256": "fc2d2072e614a4b43419c4bcbd2f4ab64a4e4921be8931d08b15ffe6af1f6c6f"
+        }
+      ],
+      "original": "tiril-fresh-surface-cleaning-100.png",
+      "original_sha256": "6830ede9b3c0dd66bc6a7b20098571aba4ba633eb7bcb76e28746e274e301311",
+      "original_bytes": 1730454
+    },
+    "catalog": "markalar/tiril/e-katalog/"
+  },
+  {
+    "route": "urunler/tiril-cherry-blossom-surface-cleaning-100/",
+    "brand": "tiril",
+    "category": "yuzey-temizlik-havlusu",
+    "count": 100,
+    "name": "TİRİL Kiraz Çiçeği Kokulu Çok Amaçlı Yüzey Temizlik Havlusu",
+    "sku": null,
+    "variant": "Kiraz Çiçeği kokulu",
+    "status": "draft",
+    "series": "Premium Series",
+    "description": "Ambalaj üzerinde beyaz sirke ve bikarbonat belirtilir.",
+    "short_description": "Premium Series · Kiraz Çiçeği kokulu · 100 adet",
+    "specs": {
+      "Marka": "TİRİL",
+      "Seri": "Premium Series",
+      "Kategori": "Yüzey Temizlik Havlusu",
+      "Yaprak": "100 adet",
+      "Varyant": "Kiraz Çiçeği kokulu",
+      "Ambalaj üzerindeki içerik": "Beyaz sirke ve bikarbonat"
+    },
+    "images": [
+      "tiril-cherry-blossom-surface-cleaning-100.png"
+    ],
+    "responsive": {
+      "src": "tiril-cherry-blossom-surface-cleaning-100.webp",
+      "width": 1536,
+      "height": 1024,
+      "variants": [
+        {
+          "file": "tiril-cherry-blossom-surface-cleaning-100-480w.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 145194,
+          "sha256": "fe44c0d9d7a4ff47243989f6a30a6771e5b2855e3f8fd06017b07dc3c152b208"
+        },
+        {
+          "file": "tiril-cherry-blossom-surface-cleaning-100-960w.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 535232,
+          "sha256": "04de9f3bbc7068d67daec50ed07cfa45172b8a7ff3e87b3c826ae0847462bb37"
+        },
+        {
+          "file": "tiril-cherry-blossom-surface-cleaning-100.webp",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 1236166,
+          "sha256": "dcd738a8cb81d7d4f3160bd409e77bf1e88069b08b6a347f91534f05907cfe20"
+        }
+      ],
+      "original": "tiril-cherry-blossom-surface-cleaning-100.png",
+      "original_sha256": "fbccaabb7a27d7c19417e1d8f80c6ec9e910abd4304d44aa197dd54257dcf797",
+      "original_bytes": 1853436
+    },
+    "catalog": "markalar/tiril/e-katalog/"
   }
 ]

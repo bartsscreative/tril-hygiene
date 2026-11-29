@@ -1,4 +1,4 @@
-# V1.2 Ürün Envanteri
+# V1.3 Ürün Envanteri
 
 Dokuz Permissive kaydı, 28 Kasım 2026 tarihinde güncel Acar Hijyen kataloğu ve detay sayfalarıyla karşılaştırıldı. Üç TİRİL kaydı kullanıcı tarafından eklenen markalı ambalajlara dayanır. [Canlı kaynak katalog](https://www.acarhijyenurunleri.com/urunler)
 
@@ -121,3 +121,12 @@ Remmy Parfüm kokulu, kapaklı 120 yaprak ıslak mendil.
 - Mavi Yeşil Yüzey Temizlik Havlusu Paketi · 100 adet yüzey havlusu. Ambalajda doğrulanabilir marka ve SKU yok.
 
 Makine tarafından okunabilir envanter [products-v11.json](site/assets/products-v11.json) dosyasındadır.
+
+## V1.3 koleksiyonu
+
+| Marka | Ürün | Paket | Ürün kodu | Durum |
+| --- | --- | --- | --- | --- |
+| TİRİL | Ferah Kokulu Çok Amaçlı Yüzey Temizlik Havlusu | 100 | Bekleniyor | Müşteri onayına tabi |
+| TİRİL | Kiraz Çiçeği Kokulu Çok Amaçlı Yüzey Temizlik Havlusu | 100 | Bekleniyor | Müşteri onayına tabi |
+
+İki ürün de Premium Series. Ambalaj bilgisi beyaz sirke ve bikarbonat. V1.3 toplamı TİRİL 5, Permissive 9, genel 14.

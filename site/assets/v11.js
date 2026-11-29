@@ -17,7 +17,7 @@ function setBrands(open, returnFocus = false) {
 function setMenu(open) {
   navigation.toggleAttribute('data-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+  menuToggle.setAttribute('aria-label', window.tirilText?.(open ? 'Menüyü kapat' : 'Menüyü aç') ?? (open ? 'Menüyü kapat' : 'Menüyü aç'));
   if (!open) setBrands(false);
 }
 
@@ -60,49 +60,6 @@ document.addEventListener('click', (event) => {
   if (compact.matches && !event.target.closest('.v11-header')) setMenu(false);
 });
 compact.addEventListener('change', () => setMenu(false));
-
-const localeSelect = document.querySelector('[data-v11-language]');
-const localeNote = document.querySelector('.v11-language-note');
-const supportedLocales = new Set([...localeSelect.options].map((option) => option.value));
-const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
-const approvedMessages = { tr: {} };
-const localizedNodes = [...document.querySelectorAll('[data-i18n]')].map((node) => [node, [...node.childNodes].map((child) => child.cloneNode(true))]);
-
-function setLocale(code) {
-  const messages = approvedMessages[code];
-  const preview = !messages && localPreview;
-  document.documentElement.lang = messages ? code : 'tr';
-  document.documentElement.dir = code === 'ar' && (messages || preview) ? 'rtl' : 'ltr';
-  localeSelect.value = code;
-  for (const [node, original] of localizedNodes) {
-    const translated = messages?.[node.dataset.i18n];
-    if (translated) node.textContent = translated;
-    else if (node.lang && node.lang !== 'tr') node.replaceChildren(...original.map((child) => child.cloneNode(true)));
-    node.lang = translated ? code : 'tr';
-  }
-  localeNote.hidden = Boolean(messages);
-  localeNote.textContent = preview
-    ? `${code.toUpperCase()} düzen önizlemesi · İçerik Türkçe. Onaylı çeviri bekleniyor.`
-    : 'Bu dil için onaylı içerik bekleniyor. Türkçe içerik görüntüleniyor.';
-}
-
-const requestedLocale = new URLSearchParams(location.search).get('lang');
-let initialLocale = 'tr';
-if (localPreview) {
-  try { initialLocale = sessionStorage.getItem('tril-preview-locale') || 'tr'; } catch { /* Storage may be unavailable. */ }
-  if (supportedLocales.has(requestedLocale)) initialLocale = requestedLocale;
-}
-setLocale(supportedLocales.has(initialLocale) ? initialLocale : 'tr');
-localeSelect.addEventListener('change', () => {
-  setLocale(localeSelect.value);
-  if (localPreview) {
-    try { sessionStorage.setItem('tril-preview-locale', localeSelect.value); } catch { /* Preview still works without storage. */ }
-    const url = new URL(location.href);
-    if (localeSelect.value === 'tr') url.searchParams.delete('lang');
-    else url.searchParams.set('lang', localeSelect.value);
-    history.replaceState(null, '', url);
-  }
-});
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver((entries) => {
