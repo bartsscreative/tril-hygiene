@@ -20,7 +20,7 @@
 
 ## Dil ve responsive sonuçları
 
-30 rota × 6 dil × 7 genişlik, toplam 1.260 görünüm. Genişlikler 1920, 1440, 1366, 1024, 768, 390 ve 360 px. Navigasyonun çevrilmiş olduğu, sayfa başlığı, HTML dil ve yönü ile yatay taşma ölçüldü. İlk tam turda beş adet 360 px taşma bulundu. Düzeltilen her görünüm ayrı Chrome turunda sıfır taşmayla doğrulandı.
+30 rota × 6 dil × 7 genişlik, toplam 1.260 görünüm. Genişlikler 1920, 1440, 1366, 1024, 768, 390 ve 360 px. Navigasyonun çevrilmiş olduğu, sayfa başlığı, HTML dil ve yönü ile yatay taşma ölçüldü. İlk tam turda beş adet 360 px taşma bulundu. Düzeltilen beş görünüm hedefli Chrome turunda yeniden doğrulandı. Son tam turda 1.260 ölçümde yatay taşma ve konsol hatası kaydedilmedi.
 
 | Dil | Tarayıcı işlevi | Ticari metin onayı |
 | --- | --- | --- |
