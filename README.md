@@ -1,10 +1,10 @@
-# TİRİL Hygiene V1.4
+# TİRİL Hygiene V1.4.1
 
 [Proje bilgileri](PROJECT.md) · [Test raporu](QA_REPORT.md)
 
 ```sh
-python scripts/preview.py --port 4179
-python scripts/verify.py http://127.0.0.1:4179/tril-hygiene/
+python scripts/preview.py --port 4181
+python scripts/verify.py http://127.0.0.1:4181/tril-hygiene/
 ```
 
 Statik çıktı `site/` içindedir. Python ve lxml ile `python scripts/build_v14.py`, ardından `python scripts/build_locales.py` çalıştırılarak yeniden üretilir. Git arşivi dışında başlangıç site kopyası `--baseline` ile belirtilebilir. Görsel türevler Pillow ile `python scripts/prepare_visuals.py` üzerinden üretilir.

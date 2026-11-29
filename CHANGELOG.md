@@ -1,5 +1,11 @@
 # Değişiklik Kaydı
 
+## V1.4.1
+
+- Avantaj bandı, kategori kartları ve öne çıkan ürünler için daha geniş dikey yerleşim.
+- Eşit görsel alanları, kırpmasız ürün sunumu ve duyarlı bölüm boşlukları.
+- V1.4 hero ve site işlevleri üzerinde regresyon kontrolleri.
+
 ## V1.4
 
 - 4K’a kadar fluid grid ve masaüstünde büyüyen hero alanı.

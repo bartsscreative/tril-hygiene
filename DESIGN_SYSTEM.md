@@ -26,3 +26,9 @@ V1.2.1 renkleri, başlık ölçeği, Outfit, Figtree ve Noto Sans Arabic korunur
 ## V1.4 geniş ekran yerleşimi
 
 Ortak `.v11-wrap` kapsayıcısı 1366–1440 px’de %92, 1920 px’de %90, 2560 px’de yaklaşık %88, 3840 px’de %85 genişliktedir. Bant arka planları ekranın tamamına uzanır. Grid hücreleri `minmax(0, …)`, yatay boşluklar ve hero yüksekliği `clamp()` ile yönetilir. Detay sayfaları iki sütunlu yapıyı korur. Metin ölçüsü, paket görsel oranları, Outfit/Figtree/Noto Sans Arabic, kurumsal renkler ve özgün logolar korunur.
+
+## V1.4.1 ana sayfa katalog alanları
+
+Kurumsal avantaj bandı geniş ekranda 120 px hedefiyle hizalanır. Kategori kartları 320–350 px yüksekliğinde iki sütun olarak kalır. Öne çıkan ürünlerde üç sütunlu, üstte eşit görsel alanı ve altta ürün bilgileri olan katalog kartları kullanılır. Ambalajlar orta hizalı ve contain ile gösterilir.
+
+Hero altındaki akışta bölüm aralıkları 34–76 px, başlık ve kart arası boşluklar 18–30 px, kart aralıkları 14–28 px ölçeğinde düzenlenir. Masaüstü başlık boyutları korunur. Telefonda kartlar tek sütuna iner. RTL için kategori görselinin konumu ve metin geçişi mantıksal yönde değişir. Hareket efektleri reduced motion tercihine uyar.

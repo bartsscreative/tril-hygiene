@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const base = process.env.TIRIL_PREVIEW || 'http://127.0.0.1:4179/tril-hygiene/';
-const out = 'qa/v1.4';
+const out = process.env.TIRIL_QA_OUT || 'qa/v1.4';
 const langs = ['tr', 'en', 'ar', 'de', 'ru', 'es'];
 const sizes = [[3840,2160],[2560,1440],[1920,1080],[1440,900],[1366,768],[1024,768],[768,1024],[390,844],[360,800]];
 const localizedNav = ['Anasayfa', 'Home', 'الرئيسية', 'Startseite', 'Главная', 'Inicio'];
@@ -105,7 +105,10 @@ async function main() {
       await page.locator('[data-v11-brands] button').press('ArrowDown');
       await page.locator('#brand-links a').first().click();
       assert.match(page.url(), /markalar\/tiril\/\?lang=ar$/);
-      await page.locator('[data-v11-language]').press('ArrowDown');
+      await page.locator('html[lang="ar"][dir="rtl"]').waitFor();
+      // Chrome can skip history entries added without a trusted interaction.
+      await page.locator('main h1').click();
+      await page.locator('[data-v11-language]').selectOption('de');
       await page.waitForURL(/lang=de/);
       await page.goBack();
       assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
@@ -127,7 +130,7 @@ async function main() {
       await page.locator('form button').click();
       assert.match(await page.locator('.demo-status').innerText(), /disabled/);
     });
-    await require('./qa_motion_v14.cjs')({browser, base, verify, errors});
+    await require('./qa_motion_v14.cjs')({browser, base, verify, errors, out});
     if (!captureOnly) await fs.writeFile(path.join(out, 'functional.json'), JSON.stringify({ tests, errors }, null, 2));
     console.log(tests, errors);
     if (tests.some(test => !test.pass) || errors.length || results.some(result => result.measurements.some(m => m.overflow))) process.exitCode = 1;

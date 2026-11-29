@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 
-module.exports = async ({ browser, base, verify, errors }) => {
+module.exports = async ({ browser, base, verify, errors, out }) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', entry => { if (entry.type() === 'error') errors.push(entry.text()); });
@@ -148,7 +148,7 @@ module.exports = async ({ browser, base, verify, errors }) => {
           observations.push({ width,height,contentWidth:box.width,heroHeight:first.height,resources });
         } finally { await page.close(); }
       }
-      await require('node:fs/promises').writeFile('qa/v1.4/visual-performance.json', JSON.stringify(observations,null,2));
+      await require('node:fs/promises').writeFile(require('node:path').join(out,'visual-performance.json'), JSON.stringify(observations,null,2));
     });
 
     await verify('No JavaScript leaves content and first hero visible', async () => {

@@ -155,7 +155,7 @@ def product_cards(products, compact=False):
         classes = 'v11-product v13-contain' if compact and p.get('contain') else 'v11-product'
         alias = ' data-v13-category-alias="yuzey-temizlik-havlusu-100"' if p['category'] == 'yuzey-temizlik-havlusu' and p['count'] == 100 else ''
         if p.get('responsive'):
-            sizes = '(max-width: 630px) 43vw, (max-width: 950px) 30vw, 180px' if compact else CARD_SIZES
+            sizes = '(max-width: 630px) calc(100vw - 64px), (max-width: 1023px) 29vw, min(29vw, 620px)' if compact else CARD_SIZES
             photo = responsive_image(p['responsive'], p['name'], sizes)
         else:
             photo = f'<img src="~/assets/{p["images"][0]}" alt="{escape(p["name"])}" loading="lazy">'
