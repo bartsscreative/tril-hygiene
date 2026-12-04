@@ -15,3 +15,7 @@
 | Permissive | V1.3 yerel inceleme için hazırlanan ImageGen hijyen konsepti. Doğal 2048 × 768 px ve responsive WebP. Bartss onayı bekleniyor. |
 
 4K ekran görüntüleri 3840 × 2160 tarayıcı görünümünü belgeler. Kaynak görsel çözünürlükleri tabloda belirtilen doğal boyutlardır.
+
+## V1.4.2
+
+Ürün ve katalog kaynakları korunarak kalite 92 WebP adayları eklendi. Adaylar kaynak genişliğini geçmez. Galeri büyütme özgün JPG veya PNG dosyasını açar. Üç 120 koleksiyon fotoğrafında doğal 3840 × 2773 JPG kaynağı kullanılır. İlk hero ve kategori görsellerinin daha büyük bağımsız kaynakları bekleniyor. Permissive konseptinin başlangıç kaynağı doğal 2048 × 768. Yeni UHD veya 9:16 kaynak oluşturulmadı. Ayrıntılar IMAGE_QUALITY_REPORT.md dosyasında.

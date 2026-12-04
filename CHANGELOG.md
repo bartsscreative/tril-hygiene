@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## V1.4.2
+
+- Ürün ve katalog görselleri için kaynak boyutuyla sınırlı, responsive WebP adayları.
+- TİRİL 120 koleksiyonunda yüksek piksel yoğunluğu için doğal 3840 px kaynaktan türevler.
+- Özgün dosyayı kullanan galeri büyütme, görsel envanteri ve Chrome karşılaştırmaları.
+- GitHub Pages müşteri demosu için sürüm hazırlığı.
+
 ## V1.4.1
 
 - Avantaj bandı, kategori kartları ve öne çıkan ürünler için daha geniş dikey yerleşim.

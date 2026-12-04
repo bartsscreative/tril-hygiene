@@ -57,10 +57,12 @@ if (gallery) {
 
   function selectImage(index) {
     current = (index + thumbnails.length) % thumbnails.length;
-    const source = thumbnails[current].querySelector('img').src;
-    mainImage.src = source;
-    zoomedImage.src = source;
-    openButton.href = source;
+    const thumbnail = thumbnails[current].querySelector('img');
+    if (thumbnail.srcset) mainImage.srcset = thumbnail.srcset;
+    else mainImage.removeAttribute('srcset');
+    mainImage.src = thumbnail.src;
+    zoomedImage.src = thumbnail.src;
+    openButton.href = thumbnail.src;
     counter.textContent = `${current + 1} / ${thumbnails.length}`;
     thumbnails.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
   }

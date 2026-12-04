@@ -1,9 +1,12 @@
-# TİRİL Hygiene V1.4.1
+# TİRİL Hygiene V1.4.2
 
-Bartss tasarım incelemesi için yerel müşteri demosu. V1.4 yedeği v1.4 etiketiyle 9ce1f23 commit numarasında saklandı. Yerel geliştirme dalı develop/v1.4.1.
+Bartss müşteri demosu. V1.4.1 tabanı v1.4.1 etiketiyle  ffd151a commit numarasında saklandı.
 
-- [Yerel önizleme](http://127.0.0.1:4181/tril-hygiene/)
-- 30 statik rota, 14 ürün detayı, altı dil ve dört ana sayfa hero sahnesi.
-- Statik yayın kökü `site/`. Demo formu, noindex, nofollow ve CSP kapsamı korunur.
-- GitHub Pages sürümü, ana dal, gerçek domain, hosting ve DNS üzerinde işlem yapılmadı.
-- [Hareket sistemi](MOTION_SYSTEM.md), [yerelleştirme](LOCALIZATION_REPORT.md) ve [QA](QA_REPORT.md).
+- [Yerel önizleme](http://127.0.0.1:4183/tril-hygiene/)
+- [GitHub Pages müşteri demosu](https://bartsscreative.github.io/tril-hygiene/)
+- 30 rota, 14 ürün, altı dil.
+- Mevcut GitHub Actions iş akışı yalnızca site klasörünü dağıtır.
+- Gerçek domain, DNS, hosting ve kurumsal e-posta kapsam dışıdır.
+- CSP, noindex/nofollow ve kapalı demo formu korunur.
+
+Görseller için normal site derlemesinden sonra `python scripts/optimize_v142.py`, ardından `python scripts/build_locales.py` çalıştırılır.
